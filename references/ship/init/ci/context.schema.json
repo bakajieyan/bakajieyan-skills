@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["risk", "api_contract_changed", "breaking_change", "data_classification", "tenant_boundary_touched", "webhook_changed", "sdk_untouched", "data_lifecycle_changed", "ai_retrieval_changed"],
+  "properties": {
+    "risk": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "api_contract_changed": { "type": "boolean" },
+    "breaking_change": { "type": "boolean" },
+    "data_classification": { "enum": ["public", "internal", "confidential", "restricted"] },
+    "tenant_boundary_touched": { "type": "boolean" },
+    "webhook_changed": { "type": "boolean" },
+    "sdk_untouched": { "type": "boolean" },
+    "data_lifecycle_changed": { "type": "boolean" },
+    "ai_retrieval_changed": { "type": "boolean" }
+  }
+}

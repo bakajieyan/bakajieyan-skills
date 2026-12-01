@@ -1,0 +1,88 @@
+# Machine-readable governance. CI + /ship read `when` / `requires`.
+# Severity: critical | high | medium. Tools remain the gate.
+
+policies:
+  - id: api-breaking-change
+    severity: critical
+    when:
+      api_contract_changed: true
+      breaking_change: true
+    requires:
+      - api_review
+      - migration_plan
+      - changelog
+      - approval
+
+  - id: sensitive-data-change
+    severity: high
+    when:
+      data_classification: [restricted, confidential]
+    requires:
+      - privacy_review
+      - security_review
+      - tests
+      - documentation
+
+  - id: tenant-isolation-change
+    severity: critical
+    when:
+      tenant_boundary_touched: true
+    requires:
+      - security_review
+      - negative_cross_tenant_test
+      - approval
+
+  - id: production-critical
+    severity: critical
+    when:
+      risk: 5
+    requires:
+      - all_relevant_reviews
+      - human_approval
+      - rollback_plan
+
+  - id: webhook-change
+    severity: high
+    when:
+      webhook_changed: true
+    requires:
+      - contract_test
+      - consumer_compatibility
+      - security_test
+      - documentation
+
+  - id: sdk-forgotten
+    severity: high
+    when:
+      api_contract_changed: true
+      sdk_untouched: true
+    requires:
+      - sdk_impact
+      - changelog
+
+  - id: api-contract-test
+    severity: high
+    when:
+      api_contract_changed: true
+    requires:
+      - contract_test
+      - openapi_updated
+
+  - id: data-lifecycle-change
+    severity: high
+    when:
+      data_lifecycle_changed: true
+    requires:
+      - privacy_review
+      - deletion_or_export_path
+      - tests
+      - documentation
+
+  - id: ai-tenant-isolation
+    severity: critical
+    when:
+      ai_retrieval_changed: true
+    requires:
+      - tenant_filter_on_retrieve
+      - security_review
+      - negative_cross_tenant_test

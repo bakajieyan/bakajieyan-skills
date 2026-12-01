@@ -1,0 +1,55 @@
+# Init must adapt runtime, product restore and real commands; never copy blindly.
+# Apply the organization's immutable action-SHA pin/update policy before enabling.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [dev, staging, main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SHIP_REVISION: ${{ github.sha }}
+      # Required governance must never pass merely because ignored .runs is absent.
+      SHIP_REQUIRE_RUN: "1"
+      SHIP_REQUIRE_VERIFICATION: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ship/package-lock.json
+      - name: Restore locked workflow tooling
+        working-directory: ship
+        run: npm ci --ignore-scripts
+      - name: Validate workflow bundle
+        working-directory: ship
+        run: npm test && npm run check
+      # Adapt only this restore to the chosen product lockfile/runtime.
+      # Bun/pnpm require pinned setup + frozen restore; non-JS uses its own tools.
+      - name: Restore product dependencies
+        run: npm ci
+      # Configure consuming-root ship-ci.json with actual checks and justified N/A.
+      # Includes real format/lint/types/unit/integration/build/security commands.
+      - name: Product checks and scans
+        run: node ship/scripts/ci.mjs checks .
+      - name: API and event compatibility
+        run: node ship/scripts/ci.mjs contract .
+      # Install the approved provider-specific retrieval step here. It must fetch a
+      # sanitized, revision-bound run receipt from a trusted source into .runs/ship,
+      # including ACTIVE, context, review controls and tests.json with proof files.
+      # Never execute PR-provided receipt scripts or grant fork PRs secret access.
+      # Without that integration the following step intentionally fails closed.
+      - name: Governance and completion evidence
+        run: node ship/scripts/ci.mjs validate .
+      # Publish sanitized diagnostics/receipts under the repo retention policy.
+      # Production deploy is separate: protected environment approval + scoped creds.

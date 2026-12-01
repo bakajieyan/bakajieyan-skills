@@ -1,0 +1,52 @@
+{
+  "$id": "ship/references/ship/init/ci/agent-result.schema.json",
+  "title": "Governance agent evidence",
+  "type": "object",
+  "required": ["agent", "status", "risk", "findings", "timestamp", "commit"],
+  "additionalProperties": true,
+  "properties": {
+    "agent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pack agent id (ship-review, design-architect, ship-verify, …)"
+    },
+    "status": { "enum": ["passed", "failed", "advisory", "skipped"] },
+    "risk": { "enum": ["none", "low", "medium", "high", "critical"] },
+    "mode": { "enum": ["advisory", "review", "implement"] },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "tests": { "type": "array", "items": { "type": "string" } },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Policy ids or require keys still open"
+    },
+    "timestamp": { "type": "string" },
+    "commit": { "type": "string", "minLength": 1 },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["severity", "message"],
+      "properties": {
+        "severity": { "enum": ["critical", "high", "med", "nit", "fyi"] },
+        "message": { "type": "string" },
+        "path": { "type": "string" },
+        "recommendation": { "type": "string" }
+      }
+    }
+  }
+}
