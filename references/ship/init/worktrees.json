@@ -1,0 +1,8 @@
+{
+  "setup-worktree-unix": [
+    "if [ -f bun.lock ] || [ -f bun.lockb ]; then bun install --frozen-lockfile; elif [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; elif [ -f package-lock.json ]; then npm ci; else printf '%s\\n' 'No supported lockfile; configure the approved toolchain explicitly' >&2; exit 1; fi"
+  ],
+  "setup-worktree-windows": [
+    "if ((Test-Path bun.lock) -or (Test-Path bun.lockb)) { bun install --frozen-lockfile } elseif (Test-Path pnpm-lock.yaml) { pnpm install --frozen-lockfile } elseif (Test-Path package-lock.json) { npm ci } else { throw 'No supported lockfile; configure the approved toolchain explicitly' }; if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed' }"
+  ]
+}

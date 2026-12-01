@@ -1,0 +1,35 @@
+# Node / Python / OS / secrets / ship. Copy to `.gitignore`.
+# Env
+.env
+.env.*
+!.env.example
+
+# Deps / build
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.next/
+out/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.egg-info/
+
+# Ship / agents
+.runs/
+.scratch/
+.ship-ci-results/
+
+# Logs / caches
+*.log
+.cache/
+.eslintcache
+.oxlintcache
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
