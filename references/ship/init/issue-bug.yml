@@ -1,0 +1,28 @@
+name: Bug
+description: Something is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Expected vs actual. File:line if you have it.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Repro
+      description: Steps, or a failing test name.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and evidence
+      description: Affected version/environment, frequency, sanitized logs, user impact and workaround.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Resolution criteria
+      description: Expected behavior, regression test and recovery constraints.

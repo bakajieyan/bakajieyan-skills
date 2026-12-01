@@ -1,0 +1,3 @@
+# Replace @owner with a GitHub user or team. Probe: `gh api user --jq .login`.
+* @owner
+.github/ @owner
