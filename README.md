@@ -4,53 +4,53 @@
 
 <img src="assets/banner.svg" alt="bakajieyan skills" width="100%" />
 
-<h3>A repository of agent skills and knowledge</h3>
+<h3><code>// A REPOSITORY OF AGENT SKILLS AND KNOWLEDGE</code></h3>
 
 <p>
 Host-independent skills, specialist agents and phase-scoped knowledge that take
 work from a fuzzy idea to an observed release, with evidence at every step.
 </p>
 
-[![Release Please](https://github.com/bakajieyan/bakajieyan-skills/actions/workflows/release-please.yml/badge.svg)](https://github.com/bakajieyan/bakajieyan-skills/actions/workflows/release-please.yml)
-[![Latest release](https://img.shields.io/github/v/release/bakajieyan/bakajieyan-skills?include_prereleases&sort=semver&color=818cf8)](https://github.com/bakajieyan/bakajieyan-skills/releases)
-[![Node](https://img.shields.io/badge/node-%3E%3D22-38bdf8?logo=nodedotjs&logoColor=white)](package.json)
-[![Conventional Commits](https://img.shields.io/badge/commits-conventional-e879f9?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+[![Release Please](https://img.shields.io/github/actions/workflow/status/bakajieyan/bakajieyan-skills/release-please.yml?branch=main&label=RELEASE-PLEASE&style=flat-square&labelColor=000000&color=111111)](https://github.com/bakajieyan/bakajieyan-skills/actions/workflows/release-please.yml)
+[![Latest release](https://img.shields.io/github/v/release/bakajieyan/bakajieyan-skills?include_prereleases&sort=semver&label=RELEASE&style=flat-square&labelColor=000000&color=111111)](https://github.com/bakajieyan/bakajieyan-skills/releases)
+[![Node](https://img.shields.io/badge/NODE-%3E%3D22-111111?style=flat-square&labelColor=000000&logo=nodedotjs&logoColor=white)](package.json)
+[![Conventional Commits](https://img.shields.io/badge/COMMITS-CONVENTIONAL-111111?style=flat-square&labelColor=000000&logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
 
 <br />
 
-![Skills](https://img.shields.io/badge/skills-3-0b1020?style=for-the-badge)
-![Agents](https://img.shields.io/badge/agents-19-1e1b4b?style=for-the-badge)
-![Patterns](https://img.shields.io/badge/verified%20patterns-7-312e81?style=for-the-badge)
+![Skills](https://img.shields.io/badge/SKILLS-03-f2f2f2?style=for-the-badge&labelColor=000000)
+![Agents](https://img.shields.io/badge/AGENTS-19-f2f2f2?style=for-the-badge&labelColor=000000)
+![Patterns](https://img.shields.io/badge/PATTERNS-07-f2f2f2?style=for-the-badge&labelColor=000000)
 
 <p>
-<a href="#quick-start"><strong>Quick start</strong></a> ·
-<a href="commands/ship.md"><strong>The /ship command</strong></a> ·
-<a href="#skills"><strong>Skills</strong></a> ·
-<a href="#knowledge"><strong>Knowledge</strong></a> ·
-<a href="https://github.com/bakajieyan/bakajieyan-skills/issues"><strong>Report an issue</strong></a>
+<a href="#03--quick-start"><code>[ QUICK START ]</code></a>
+<a href="commands/ship.md"><code>[ /SHIP ]</code></a>
+<a href="#05--skills"><code>[ SKILLS ]</code></a>
+<a href="#07--knowledge"><code>[ KNOWLEDGE ]</code></a>
+<a href="https://github.com/bakajieyan/bakajieyan-skills/issues"><code>[ ISSUES ]</code></a>
 </p>
 
 </div>
 
 <details>
-<summary><strong>Table of contents</strong></summary>
+<summary><code>TABLE OF CONTENTS</code></summary>
 
-- [About](#about)
-- [How work flows](#how-work-flows)
-- [Quick start](#quick-start)
-- [Commands](#commands)
-- [Skills](#skills)
-- [Agents](#agents)
-- [Knowledge](#knowledge)
-- [Capabilities](#capabilities)
-- [Context budget](#context-budget)
-- [Validate](#validate)
-- [Release](#release)
-- [Contributing](#contributing)
+- [`01 // ABOUT`](#01--about)
+- [`02 // HOW WORK FLOWS`](#02--how-work-flows)
+- [`03 // QUICK START`](#03--quick-start)
+- [`04 // COMMANDS`](#04--commands)
+- [`05 // SKILLS`](#05--skills)
+- [`06 // AGENTS`](#06--agents)
+- [`07 // KNOWLEDGE`](#07--knowledge)
+- [`08 // CAPABILITIES`](#08--capabilities)
+- [`09 // CONTEXT BUDGET`](#09--context-budget)
+- [`10 // VALIDATE`](#10--validate)
+- [`11 // RELEASE`](#11--release)
+- [`12 // CONTRIBUTING`](#12--contributing)
 
 </details>
 
-## About
+## `01 // ABOUT`
 
 **bakajieyan skills** is the canonical, host-independent source for the `/ship`
 delivery workflow and the skills and knowledge behind it. It has no required
@@ -68,13 +68,14 @@ expose a command and enforce tool permissions can run it.
 - **Knowledge on demand.** Guides are split by phase so an agent only loads what
   the current step needs.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## How work flows
+## `02 // HOW WORK FLOWS`
 
 Phases 0-11 are grouped into seven factory stages:
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'ui-monospace, SFMono-Regular, Consolas, monospace', 'primaryColor': '#111111', 'primaryTextColor': '#f2f2f2', 'primaryBorderColor': '#f2f2f2', 'lineColor': '#888888'}}}%%
 flowchart LR
     A["Intake and<br/>classification"] --> B["Requirements<br/>clarify, approved PRD"]
     B --> C["Architecture and<br/>domain modeling<br/>plan, slice"]
@@ -88,9 +89,9 @@ API, event and schema compatibility checks are intentionally retained at every
 stage. Push, merge, promotion and production deployment always need explicit
 human approval.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Quick start
+## `03 // QUICK START`
 
 **Prerequisites:** Node.js 22 or newer, and an agent host that can register a
 command and enforce tool permissions.
@@ -124,9 +125,9 @@ command and enforce tool permissions.
    /ship <issue or idea>
    ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Commands
+## `04 // COMMANDS`
 
 | Command | What it does |
 | ------- | ------------ |
@@ -143,9 +144,9 @@ command and enforce tool permissions.
 The [command](commands/ship.md) owns procedure and the [workflow rule](rules/ship.mdc)
 owns constraints.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Skills
+## `05 // SKILLS`
 
 | Skill | Use it for |
 | ----- | ---------- |
@@ -154,7 +155,7 @@ owns constraints.
 | [`agent-readiness`](skills/agent-readiness/SKILL.md) | Auditing how well a brownfield repository feeds agents and returning a ranked readiness backlog |
 
 <details>
-<summary><strong>Verified pattern library</strong> (7 checked models)</summary>
+<summary><code>VERIFIED PATTERN LIBRARY</code> <code>[7]</code></summary>
 
 <br />
 
@@ -176,16 +177,16 @@ README gives the command, the mutants that must fail and the last recorded resul
 
 </details>
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Agents
+## `06 // AGENTS`
 
 Bounded specialist prompts in [`agents/`](agents/). Use one only when separate
 accountability, fresh context or independent validation helps; small continuous
 work stays with the parent.
 
 <details>
-<summary><strong>Intake and requirements</strong></summary>
+<summary><code>INTAKE AND REQUIREMENTS</code></summary>
 
 <br />
 
@@ -201,7 +202,7 @@ work stays with the parent.
 </details>
 
 <details>
-<summary><strong>Planning and modeling</strong></summary>
+<summary><code>PLANNING AND MODELING</code></summary>
 
 <br />
 
@@ -214,7 +215,7 @@ work stays with the parent.
 </details>
 
 <details>
-<summary><strong>Build and review</strong></summary>
+<summary><code>BUILD AND REVIEW</code></summary>
 
 <br />
 
@@ -228,7 +229,7 @@ work stays with the parent.
 </details>
 
 <details>
-<summary><strong>Verify, release and learn</strong></summary>
+<summary><code>VERIFY, RELEASE AND LEARN</code></summary>
 
 <br />
 
@@ -243,9 +244,9 @@ work stays with the parent.
 
 </details>
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Knowledge
+## `07 // KNOWLEDGE`
 
 Phase-scoped guides in [`references/ship/`](references/ship/). The parent agent
 reads a guide only when its phase starts; workers get paths and acceptance IDs,
@@ -263,7 +264,7 @@ not copied documents.
 | Templates | [repository init templates](references/ship/init/README.md) |
 
 <details>
-<summary><strong>Repository layout</strong></summary>
+<summary><code>REPOSITORY LAYOUT</code></summary>
 
 <br />
 
@@ -281,9 +282,9 @@ not copied documents.
 
 </details>
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Capabilities
+## `08 // CAPABILITIES`
 
 | Capability | How it works |
 | ---------- | ------------ |
@@ -299,9 +300,9 @@ selects another run. Without a pointer, hook discovery returns no run; resume
 explicitly. Host-specific discovery adapters are optional and live outside this
 bundle.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Context budget
+## `09 // CONTEXT BUDGET`
 
 The command is the only file loaded on every `/ship` turn. It links phase-scoped
 guides, such as the [execute procedure](references/ship/execute.md) and the
@@ -312,9 +313,9 @@ parent reads only when that phase starts.
 > `npm run check` fails any Markdown file over 24,000 characters (about 6,000
 > tokens). Split by phase rather than raising the limit.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Validate
+## `10 // VALIDATE`
 
 From the bundle directory:
 
@@ -340,9 +341,9 @@ that apply to each run and document justified exclusions instead of silently
 skipping them. Follow the [CI guide](references/ship/ci.md) to configure real
 commands and revision-bound policy and verification evidence.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Release
+## `11 // RELEASE`
 
 Versions start at `0.0.0` and are cut by [Release Please](https://github.com/googleapis/release-please)
 from Conventional Commits on `main`:
@@ -354,11 +355,12 @@ from Conventional Commits on `main`:
 | `feat!:` or `BREAKING CHANGE:` | minor while pre-1.0, then major |
 
 Config lives in `release-please-config.json` and `.release-please-manifest.json`;
-the workflow is `.github/workflows/release-please.yml`.
+the workflow is `.github/workflows/release-please.yml`. Each release also bumps
+the version printed in the banner and the footer of this README.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
-## Contributing
+## `12 // CONTRIBUTING`
 
 1. Create a branch: `git checkout -b feat/<short-name>`.
 2. Keep commits small and use [Conventional Commits](https://www.conventionalcommits.org)
@@ -366,8 +368,8 @@ the workflow is `.github/workflows/release-please.yml`.
 3. Run `npm test` and `npm run check` before opening a pull request.
 4. Open a pull request against `main`.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
 <div align="center">
-<sub>Built by <a href="https://github.com/bakajieyan">bakajieyan</a></sub>
+<sub><code>\\BAKAJIEYAN ((SKILLS)) // v0.0.0 // BUILT BY <a href="https://github.com/bakajieyan">@BAKAJIEYAN</a></code></sub> <!-- x-release-please-version -->
 </div>
