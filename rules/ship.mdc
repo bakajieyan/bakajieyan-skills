@@ -1,0 +1,34 @@
+---
+description: "Use /ship for PRD-first, evidence-backed delivery, review, verification and safe release."
+alwaysApply: true
+id: ship
+title: "Agent workflow: /ship"
+category: workflow
+order: 10
+---
+
+# Ship guardrails
+
+Canonical procedure: [ship command](../commands/ship.md).
+State: [schema](../references/ship/state.schema.json).
+Product intent: [PRD guide](../references/ship/prd.md).
+
+1. Inspect baseline and existing knowledge before edits. Preserve unrelated work and established repository policies.
+2. Delivery is PRD-first only: `pipeline_mode: prd`, run-local `prd_path`. Init uses `pipeline_mode: init`. No separate SPEC/contract planning track. Preserve API/event/schema compatibility tests.
+3. Right-size by risk: clear small work gets a short PRD; hotfixes expedite approvals, never waive review, verification or recovery.
+4. Parent owns `state.json`. Workers own bounded artifacts. Reviewers emit evidence and do not edit product code.
+5. PRD acceptance is measurable and linked to tests. Human approval and zero PRD blockers precede execution; material changes clear approval.
+6. Explicit unit dependencies; one live worker per unit. Resume the same checkout/receipt, never discard dirty work or spawn over a potentially live worker.
+7. Honor the plan. Failures get a cause, classification and recurrence guard before retry; product gaps return to the PRD writer.
+8. Use existing tools/conventions and focused checks. No speculative infrastructure, second knowledge tree, or weakened CI/lint.
+9. Review once per wave as two independent read-only seats, Standards (repo standards, quality, simplicity, tests, code-smell baseline as non-blocking judgement calls) and Spec (PRD acceptance, scope creep, blast radius), reported side by side, never merged across axes; add independent design/trust/ops review only when relevant. A behavior finding blocks only with a repro the parent re-ran; a policy finding only with the rule it breaks and `path:line`. Every blocking axis participates in the bounded review-fix loop (default 3).
+10. Human decisions go only through the host question tool, in bulk: clarify runs in rounds, each one form asking the whole frontier of the design tree, at least two options each, recommended option first and worded so accepting it is the affirmative answer; each round settles at least one decision, round 3 offers continue-or-freeze, and a shared-understanding confirmation closes clarify. Every path, thin included, ends Phase 3 with that confirmation. Facts are looked up, never asked. Settle testable forks by probe or prototype; route a decision someone else owns to a questionnaire and a human-only step to a wizard. Pause with `awaiting_human` holding every question and option; no guessed decisions (provisional two-way doors follow rule 19), tracker-only questions or permission bypass. Workers never ask the human.
+11. Verified units commit within authorized build scope. Push, PR, merge, production deployment and destructive actions require explicit authorization. Never skip hooks or expose secrets.
+12. Completion requires actual check evidence, a `PASS`/`PASS+NOTES` verdict from an agent that wrote none of the code with live evidence and a matching patch ID, and explicit release disposition. Green CI or a bot approval is not a verdict. Local verification is not deployment. Production success needs health evidence and a recovery owner.
+13. Skills, models and host integrations are discovered, not hard-coded requirements. Delegate by accountability, not by phase name alone.
+14. Keep knowledge updates small, sourced and durable. Preserve useful existing facts. Maintain the repository glossary and ADRs inline during clarify and plan, and use glossary terms in every artifact. The retro runs only on friction: it proposes environment changes for the close-out form and records error patterns only for blocked/recurrent failures.
+15. Legacy state stops for explicit migration and reapproval; retain original artifacts. Do not silently interpret old approval keys.
+16. Every dispatch brief opens with the [worker kickoff](../references/ship/worker.md) line. Keep the run's [decision trail](../references/ship/continuity.md) and audit it before close.
+17. Verification adapts to risk: `standard` skips Phase 7; `advanced` and `formal` write a structured model before any spec, get an independent audit, and trace every invariant to PRD acceptance and a proving test. Formal adds an agent-run TLC/Alloy check, counterexample triage and detected mutants. Never weaken an invariant or shrink bounds to pass; missing tools are gaps, not green. Only a human may waive model blockers or lower a formal level. A passing model proves the model, not the code. Procedure: [formal-verification](../skills/formal-verification/SKILL.md).
+18. Tests run only at seams confirmed with PRD approval, red before green, one tracer-bullet slice per cycle, expected values from an independent source; refactoring belongs to review. Units are approved tracer-bullet slices with explicit blocking edges, prefactoring first. Wayfinder, triage, readiness and prune are [on-ramps](../references/ship/on-ramps.md) that hand off to a delivery path, never a second trunk.
+19. Feed workers, don't babysit them: every brief carries self-check commands (fastest first), the quality bar and an autonomy budget; workers return at green, budget exhaustion or a classified blocker. Every question carries a one-way or two-way door; after clarify, two-way decisions proceed provisionally on the recommendation and are confirmed in the next form, while one-way decisions and required approvals pause. Blocking findings and fix rounds name the context gap behind the mistake. Measure flow before close with `scripts/flow.mjs`. Readiness and prune invest in the environment; neither edits product code or steering files without an approved unit.
