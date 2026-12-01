@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.0.0 (2026-12-01)
+
+
+### Features
+
+* **agents:** add execution, review and verify agents ([7564285](https://github.com/bakajieyan/bakajieyan-skills/commit/756428521cab87a6f0901e23efde68f2957b0268))
+* **agents:** add intake and requirements agents ([6fe9429](https://github.com/bakajieyan/bakajieyan-skills/commit/6fe942970bcd3e60fb0a7da9cc760fff78c0195a))
+* **agents:** add modeling and slicing agents ([1f670d2](https://github.com/bakajieyan/bakajieyan-skills/commit/1f670d2d408a645a1a21f85bcc668bd2054de773))
+* **agents:** add release, ops and retro agents ([9c5b8d8](https://github.com/bakajieyan/bakajieyan-skills/commit/9c5b8d8f88c86ecfe8f5368c78d699b7d39b2238))
+* **formal-verification:** add verified pattern library ([8a8de0f](https://github.com/bakajieyan/bakajieyan-skills/commit/8a8de0f557bbd85029328d9248d8bcd2f6488e6c))
+* **formal:** add TLA+ model of the ship workflow ([cc6a537](https://github.com/bakajieyan/bakajieyan-skills/commit/cc6a537e61b1c2d03411c23ee67d50ee0c0719ed))
+* **hooks:** add run-state validation and continue hook ([d01a070](https://github.com/bakajieyan/bakajieyan-skills/commit/d01a0701f755403721d76fa06697580a4dbe1fad))
+* **init:** add CI workflow and policy scripts ([3c82d5b](https://github.com/bakajieyan/bakajieyan-skills/commit/3c82d5b96c850e87d489883d1f8524f3f7ced042))
+* **init:** add release-please templates ([5c6b373](https://github.com/bakajieyan/bakajieyan-skills/commit/5c6b373cc97b48d6892f4fb38b3370ba88cb068f))
+* **init:** add repository governance templates ([145e7c9](https://github.com/bakajieyan/bakajieyan-skills/commit/145e7c9f7c6ed2691614108ecbcac57554866a08))
+* **init:** add toolchain and editor templates ([9b3b818](https://github.com/bakajieyan/bakajieyan-skills/commit/9b3b818785db40edc3f86d60bba3ee5ddda9a364))
+* **scripts:** add decision trail ([d6f0c5b](https://github.com/bakajieyan/bakajieyan-skills/commit/d6f0c5baa5085e73cbd6e1675803bf9b81b0ae6d))
+* **scripts:** add executable CI runner ([b12820e](https://github.com/bakajieyan/bakajieyan-skills/commit/b12820e75310b60a7e4b6d13175debbe5420fad3))
+* **scripts:** add flow metrics ([8cca1f0](https://github.com/bakajieyan/bakajieyan-skills/commit/8cca1f058af12720d40527deea8d0db9f0acc7b7))
+* **scripts:** add standalone structural checker ([eeec924](https://github.com/bakajieyan/bakajieyan-skills/commit/eeec9249eab71d1a274807f59084dc9455b669d8))
+* **ship:** add /ship command and workflow rule ([6598a31](https://github.com/bakajieyan/bakajieyan-skills/commit/6598a312f75b236bb0e1c1189890a21a8a9d79dc))
+* **skills:** add agent-readiness skill ([4f59e09](https://github.com/bakajieyan/bakajieyan-skills/commit/4f59e094d60a5bd880759f2173c275a7115b91a9))
+* **skills:** add formal-verification skill ([ed229df](https://github.com/bakajieyan/bakajieyan-skills/commit/ed229df1b1133753405f41a94b65cdb81957630f))
+* **skills:** add ship-init skill ([eca6a60](https://github.com/bakajieyan/bakajieyan-skills/commit/eca6a600eade1a9b5a37cedfb2b7662c307211f4))
+* **state:** add run state, tests and verification schemas ([1108a55](https://github.com/bakajieyan/bakajieyan-skills/commit/1108a55c8bec5be67e1ecc89cb116e7860f02ad9))
