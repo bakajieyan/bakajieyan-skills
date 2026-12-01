@@ -1,9 +1,11 @@
 {
   "name": "bakajieyan-skills",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test scripts/*.test.mjs",
     "check": "node scripts/check-standalone.mjs"
