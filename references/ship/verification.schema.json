@@ -1,0 +1,160 @@
+{
+  "$id": "ship/references/ship/verification.schema.json",
+  "title": "Ship model verification report (verification/report.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "level",
+    "model_path",
+    "invariants",
+    "checks",
+    "counterexamples",
+    "mutations",
+    "traceability",
+    "coverage",
+    "assumptions",
+    "known_omissions",
+    "audit"
+  ],
+  "properties": {
+    "level": { "enum": ["advanced", "formal"] },
+    "model_path": { "type": "string", "minLength": 1 },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "assumptions_checked"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "assumptions_checked": { "const": true },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text", "kind", "acceptance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^INV-[0-9]+$" },
+          "text": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["safety", "liveness", "structural"] },
+          "acceptance": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tool", "spec", "command", "tool_version", "result", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "tool": { "enum": ["tlc", "alloy", "property_test"] },
+          "spec": { "type": "string", "minLength": 1 },
+          "config": { "type": "string" },
+          "command": { "type": "string", "minLength": 1 },
+          "tool_version": { "type": "string", "minLength": 1 },
+          "result": { "enum": ["passed", "failed", "not-run"] },
+          "distinct_states": { "type": "integer", "minimum": 0 },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "property", "trace", "disposition"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "property": { "type": "string", "minLength": 1 },
+          "trace": { "type": "string", "minLength": 1 },
+          "disposition": { "enum": ["fixed-model", "fixed-design", "waived", "open"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "mutations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "change", "expected_violation", "detected", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "change": { "type": "string", "minLength": 1 },
+          "expected_violation": { "type": "string", "minLength": 1 },
+          "detected": { "type": "boolean" },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "traceability": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["invariant", "acceptance", "test", "status"],
+        "properties": {
+          "invariant": { "type": "string", "pattern": "^INV-[0-9]+$" },
+          "acceptance": { "type": "string", "minLength": 1 },
+          "unit": { "type": "string" },
+          "test": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["passed", "failed", "pending"] }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["states_modeled", "transitions_modeled", "invariants_checked", "liveness_checked", "failure_scenarios"],
+      "properties": {
+        "states_modeled": { "type": "integer", "minimum": 0 },
+        "transitions_modeled": { "type": "integer", "minimum": 0 },
+        "invariants_checked": { "type": "integer", "minimum": 0 },
+        "liveness_checked": { "type": "integer", "minimum": 0 },
+        "failure_scenarios": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "known_omissions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["auditor", "authors", "verdict", "block", "harden", "note"],
+      "properties": {
+        "auditor": { "type": "string", "minLength": 1 },
+        "authors": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "verdict": { "enum": ["GO", "NO-GO"] },
+        "block": { "type": "integer", "minimum": 0 },
+        "harden": { "type": "integer", "minimum": 0 },
+        "note": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "waiver": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["approved_by", "approved_at", "reason", "scope"],
+          "properties": {
+            "approved_by": { "type": "string", "minLength": 1 },
+            "approved_at": { "type": "string", "minLength": 1 },
+            "reason": { "type": "string", "minLength": 1 },
+            "scope": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "$id": "ship/references/ship/state.schema.json",
+  "title": "Ship run state.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ticket_id",
+    "run_dir",
+    "prd_path",
+    "pipeline_mode",
+    "path",
+    "risk",
+    "verification_level",
+    "base_ref",
+    "status",
+    "phases",
+    "gates",
+    "frontier",
+    "done_units",
+    "updated_at"
+  ],
+  "properties": {
+    "ticket_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
+    "run_dir": { "type": "string", "pattern": "^\\.runs/ship/[A-Za-z0-9][A-Za-z0-9_-]*$" },
+    "prd_path": { "type": "string", "minLength": 1 },
+    "pipeline_mode": { "enum": ["prd", "init"] },
+    "path": { "enum": ["thin", "full", "init", "ops", "hotfix"] },
+    "risk": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "verification_level": { "enum": ["standard", "advanced", "formal"] },
+    "change_flags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "code",
+          "api",
+          "database",
+          "sdk",
+          "webhook",
+          "security",
+          "privacy",
+          "docs_only",
+          "tenancy",
+          "iam",
+          "billing",
+          "reliability",
+          "trust",
+          "feature_flags",
+          "customer",
+          "growth",
+          "lifecycle",
+          "ai",
+          "a11y"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "enterprise_pillars": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "base_ref": { "type": "string", "minLength": 1 },
+    "execute_pool": { "enum": ["sequential", "worktree"] },
+    "program_type": { "type": "string" },
+    "computer_use": { "type": "boolean" },
+    "toolchain": { "type": "string" },
+    "launch": { "type": "string" },
+    "lease_ttl_ms": {
+      "type": "integer",
+      "minimum": 60000,
+      "maximum": 28800000
+    },
+    "lease_heartbeat_ms": {
+      "type": "integer",
+      "minimum": 30000,
+      "maximum": 3600000
+    },
+    "loops": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prd_review": { "$ref": "#/$defs/loop_counter" },
+        "model_review": { "$ref": "#/$defs/loop_counter" },
+        "review_fix": { "$ref": "#/$defs/loop_counter" }
+      }
+    },
+    "status": {
+      "enum": ["in-progress", "awaiting-human", "complete", "failed"]
+    },
+    "awaiting_human": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reason", "blocked_on", "asked_at", "questions"],
+          "properties": {
+            "reason": {
+              "enum": [
+                "ambiguous-scope",
+                "missing-ac",
+                "product-choice",
+                "credential",
+                "loop-max",
+                "model-waiver",
+                "governance-approval",
+                "leftover-tickets",
+                "merge-down",
+                "teach-session",
+                "worktree-pool",
+                "other"
+              ]
+            },
+            "blocked_on": { "type": "string" },
+            "asked_at": { "type": "string" },
+            "questions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/pause_question" }
+            }
+          }
+        }
+      ]
+    },
+    "frontier": { "type": "array", "items": { "type": "string" } },
+    "done_units": { "type": "array", "items": { "type": "string" } },
+    "units": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/unit" }
+    },
+    "phases": {
+      "type": "object",
+      "required": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
+      "additionalProperties": false,
+      "properties": {
+        "0": { "$ref": "#/$defs/phase_status" },
+        "1": { "$ref": "#/$defs/phase_status" },
+        "2": { "$ref": "#/$defs/phase_status" },
+        "3": { "$ref": "#/$defs/phase_status" },
+        "4": { "$ref": "#/$defs/phase_status" },
+        "5": { "$ref": "#/$defs/phase_status" },
+        "6": { "$ref": "#/$defs/phase_status" },
+        "7": { "$ref": "#/$defs/phase_status" },
+        "8": { "$ref": "#/$defs/phase_status" },
+        "9": { "$ref": "#/$defs/phase_status" },
+        "10": { "$ref": "#/$defs/phase_status" },
+        "11": { "$ref": "#/$defs/phase_status" }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prd_approved",
+        "prd_review",
+        "model_review",
+        "design_audit",
+        "code_review",
+        "trust_review",
+        "ops_review",
+        "governance_pass"
+      ],
+      "properties": {
+        "prd_approved": { "type": "boolean" },
+        "prd_review": { "$ref": "#/$defs/prd_counts" },
+        "model_review": { "$ref": "#/$defs/prd_counts" },
+        "model_waived": { "type": "boolean" },
+        "design_audit": { "$ref": "#/$defs/sev_counts" },
+        "code_review": { "$ref": "#/$defs/sev_counts" },
+        "trust_review": { "$ref": "#/$defs/sev_counts" },
+        "ops_review": { "$ref": "#/$defs/sev_counts" },
+        "governance_pass": { "type": "boolean" },
+        "risk_approved": { "type": "boolean" }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["data_systems_needed"] },
+          { "required": ["sd_needed"] },
+          { "required": ["design_needed"] },
+          { "required": ["setup_done"] },
+          { "required": ["design_done"] },
+          { "required": ["tests_green"] },
+          { "required": ["verifier_pass"] }
+        ]
+      }
+    },
+    "skills_loaded": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "surface_skills": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "retry-with-jitter",
+          "expand-contract",
+          "agent-patterns",
+          "tenancy-iam",
+          "api-platform",
+          "billing",
+          "reliability",
+          "trust",
+          "feature-flags",
+          "customer-success",
+          "growth-lifecycle",
+          "domain-platform",
+          "data-lifecycle",
+          "ai-platform",
+          "secrets-management",
+          "mcp-builder",
+          "webapp-testing",
+          "seo-aeo-audit",
+          "install-anti-slop",
+          "clean-ddd-hexagonal",
+          "changelog-automation",
+          "web-accessibility-audit",
+          "web-performance-audit"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "stack_skills": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "maxItems": 3
+    },
+    "updated_at": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "awaiting-human" } } },
+      "then": {
+        "required": ["awaiting_human"],
+        "properties": { "awaiting_human": { "type": "object" } }
+      }
+    }
+  ],
+  "$defs": {
+    "phase_status": {
+      "enum": ["pending", "active", "done", "skip"]
+    },
+    "sev_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["critical", "high", "med"],
+      "properties": {
+        "critical": { "type": "integer", "minimum": 0 },
+        "high": { "type": "integer", "minimum": 0 },
+        "med": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "prd_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["block", "harden", "note"],
+      "properties": {
+        "block": { "type": "integer", "minimum": 0 },
+        "harden": { "type": "integer", "minimum": 0 },
+        "note": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "loop_counter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iteration", "max"],
+      "properties": {
+        "iteration": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "pause_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "prompt": { "type": "string", "minLength": 1 },
+        "options": {
+          "type": "array", "minItems": 2, "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "allow_multiple": { "type": "boolean" },
+        "recommend": { "type": "string" }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "status"],
+      "properties": {
+        "unit_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
+        "depends_on": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "execute_run_id": { "type": ["string", "null"] },
+        "started_at": { "type": ["string", "null"] },
+        "lease_until": { "type": ["string", "null"] },
+        "sha": { "type": ["string", "null"] },
+        "checkout_path": { "type": ["string", "null"] },
+        "status": {
+          "enum": ["pending", "in-progress", "done", "failed", "skip"]
+        },
+        "validation_method": { "type": "string" },
+        "validation_criteria": { "type": "string" },
+        "validation_evidence": { "type": "string" }
+      }
+    }
+  }
+}

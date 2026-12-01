@@ -1,0 +1,39 @@
+{
+  "ticket_id": "demo",
+  "run_dir": ".runs/ship/demo",
+  "prd_path": ".runs/ship/demo/prd.md",
+  "pipeline_mode": "prd",
+  "path": "full",
+  "risk": 2,
+  "verification_level": "advanced",
+  "change_flags": ["code"],
+  "base_ref": "dev",
+  "execute_pool": "sequential",
+  "status": "in-progress",
+  "phases": {
+    "0": "done", "1": "pending", "2": "pending", "3": "pending",
+    "4": "pending", "5": "pending", "6": "pending", "7": "pending",
+    "8": "pending", "9": "pending", "10": "pending", "11": "pending"
+  },
+  "gates": {
+    "prd_approved": false,
+    "prd_review": { "block": 0, "harden": 0, "note": 0 },
+    "model_review": { "block": 0, "harden": 0, "note": 0 },
+    "design_audit": { "critical": 0, "high": 0, "med": 0 },
+    "code_review": { "critical": 0, "high": 0, "med": 0 },
+    "trust_review": { "critical": 0, "high": 0, "med": 0 },
+    "ops_review": { "critical": 0, "high": 0, "med": 0 },
+    "governance_pass": false
+  },
+  "loops": {
+    "prd_review": { "iteration": 0, "max": 3 },
+    "model_review": { "iteration": 0, "max": 3 },
+    "review_fix": { "iteration": 0, "max": 3 }
+  },
+  "frontier": [],
+  "done_units": [],
+  "units": {},
+  "surface_skills": [],
+  "stack_skills": [],
+  "updated_at": "2026-11-28T00:00:00.000Z"
+}

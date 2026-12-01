@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["revision", "green", "checks", "acceptance", "gaps", "summary", "verdict"],
+  "properties": {
+    "revision": { "type": "string", "minLength": 1 },
+    "green": { "type": "boolean" },
+    "checks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["command", "exit_code", "result", "evidence"],
+        "properties": {
+          "command": { "type": "string", "minLength": 1 },
+          "exit_code": { "type": "integer" },
+          "result": { "enum": ["passed", "failed"] },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["passed", "failed", "unverified"] },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string", "minLength": 1 },
+    "verdict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["result", "verifier", "authors", "revision", "patch_id", "live_evidence"],
+      "properties": {
+        "result": { "enum": ["PASS", "PASS+NOTES", "FAIL"] },
+        "verifier": { "type": "string", "minLength": 1 },
+        "authors": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "revision": { "type": "string", "minLength": 1 },
+        "patch_id": { "type": "string", "minLength": 1 },
+        "live_evidence": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
