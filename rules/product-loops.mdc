@@ -1,0 +1,22 @@
+---
+description: "Retention constraints: one real behavior, a winnable cohort, completion and competence, a routine cue, and forgiveness after a miss. Use when designing streaks, points, badges, leaderboards, notifications, habits, or return loops."
+alwaysApply: false
+id: product-loops
+title: "Product loops"
+category: product
+order: 20
+---
+
+# Product loops
+
+Procedure: [product-loops](../skills/product-loops/SKILL.md).
+
+1. Name the real-world behavior. Opens, points, and streak length are not the behavior.
+2. Ship the activity before any scoreboard. Points, badges, and a global leaderboard do not make the game.
+3. One primary mechanic. Extra game layers past the peak bury the job.
+4. Competition is a small cohort shown at completion, plus a human recognition beat.
+5. Feedback shows they got better at the real task. A badge for showing up is theater.
+6. A streak has a chosen goal and a pause or freeze that keeps progress. Design the day after a miss.
+7. Hang the behavior on a routine they already do, and keep that cue past the first month.
+8. A clock only moves a real job (a result finishes, a relevant batch expires) and shows its status. A timer whose only effect is fear, with no pause, stays out.
+9. Put craft and the next ask on the moment people already open the product on their own.
