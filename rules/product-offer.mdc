@@ -1,0 +1,19 @@
+---
+description: "Offer constraints: structure before price, one decision on the first wall, the user's own work left visible, and a fingerprint moment at the ask, the first win, and the repeat habit. Use when designing paywalls, trials, pricing, or upgrade prompts."
+alwaysApply: false
+id: product-offer
+title: "Product offer"
+category: product
+order: 22
+---
+
+# Product offer
+
+Procedure: [product-offer](../skills/product-offer/SKILL.md).
+
+1. Test structure while the price stays fixed. Change which plans show, which is first, how the trial reads, or how many options.
+2. The first wall has one decision. A second purchase type beside the subscription is an escape hatch and stays hidden until that choice is done.
+3. The intended plan is first. A trial is spelled out day by day. Test a full-product trial against a cheaper intro price before cutting price.
+4. Their own work stays visible. Do not blur or lock something they already made.
+5. Before the price, show work built from their inputs. The first win gets a short anticipation, then a reveal. The repeat habit is a fast ritual they perform, in the tone of the job.
+6. The same screen answers how they get out if it goes wrong.
