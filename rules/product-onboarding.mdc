@@ -1,0 +1,20 @@
+---
+description: "First-session constraints: shortest path to the user's own next action, personalization computed from real inputs, and the three commit doubts removed. Use when designing onboarding, permissions, signup, empty states, or first use."
+alwaysApply: false
+id: product-onboarding
+title: "Product onboarding"
+category: product
+order: 21
+---
+
+# Product onboarding
+
+Procedure: [product-first-session](../skills/product-first-session/SKILL.md).
+
+1. Fewest screens between open and something the person was already going to do.
+2. Extra steps exist only to change the first screen with their answers, or as a deliberate buyer filter in a deep-pain product. Name which.
+3. "Made for you" is computed from their inputs or behavior. A flattering line that would fit almost anyone, shown as a discovery, stays out.
+4. A label is specific, earned, and claimable. A share is true proof, and the share is the invite.
+5. Remove the biggest doubt first: how they undo it, why this effort is worth it in their words, and what they do next. A wait says it is working on their input. A failure says why and who can help.
+6. The first core action produces real output or a true sample. "Not enough" with nothing to show is a dead end.
+7. Onboarding completion without repeat use measures urgency. Find the moment they already return on their own.
