@@ -18,7 +18,7 @@ work from a fuzzy idea to an observed release, with evidence at every step.
 
 <br />
 
-![Skills](https://img.shields.io/badge/SKILLS-03-f2f2f2?style=for-the-badge&labelColor=000000)
+![Skills](https://img.shields.io/badge/SKILLS-07-f2f2f2?style=for-the-badge&labelColor=000000)
 ![Agents](https://img.shields.io/badge/AGENTS-19-f2f2f2?style=for-the-badge&labelColor=000000)
 ![Patterns](https://img.shields.io/badge/PATTERNS-07-f2f2f2?style=for-the-badge&labelColor=000000)
 
@@ -142,7 +142,10 @@ command and enforce tool permissions.
 | `/ship prune` | Propose deleting stale, duplicated or default-behavior steering context |
 
 The [command](commands/ship.md) owns procedure and the [workflow rule](rules/ship.mdc)
-owns constraints.
+owns constraints. Product-design constraints live beside it:
+[loops](rules/product-loops.mdc), [onboarding](rules/product-onboarding.mdc),
+[offer](rules/product-offer.mdc), and [shape](rules/product-shape.mdc). They apply
+when the work is a product flow, not on every `/ship` turn.
 
 <p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
@@ -153,6 +156,10 @@ owns constraints.
 | [`ship-init`](skills/ship-init/SKILL.md) | Fresh-repository setup: a repository floor plus human-approved tooling, tracker and release rails, without overwriting existing files |
 | [`formal-verification`](skills/formal-verification/SKILL.md) | Picking a verification level, writing a structured model, checking it with TLA+ or Alloy, triaging counterexamples and mutation-testing the spec |
 | [`agent-readiness`](skills/agent-readiness/SKILL.md) | Auditing how well a brownfield repository feeds agents and returning a ranked readiness backlog |
+| [`product-loops`](skills/product-loops/SKILL.md) | Retention loops: a real behavior, a winnable cohort, completion, competence, a routine cue, and forgiveness after a miss |
+| [`product-first-session`](skills/product-first-session/SKILL.md) | First-run and activation: shortest path to value, earned personalization, and the three commit doubts |
+| [`product-offer`](skills/product-offer/SKILL.md) | Paywalls and upgrades: structure before price, one decision, and fingerprint moments |
+| [`product-shape`](skills/product-shape/SKILL.md) | Screens and redesigns: strategy then flows then look, checkable AI answers, and daily jobs kept intact |
 
 <details>
 <summary><code>VERIFIED PATTERN LIBRARY</code> <code>[7]</code></summary>
@@ -277,7 +284,7 @@ not copied documents.
 │   └── ship/      Phase-scoped guides, schemas, init templates, formal model
 ├── rules/         Workflow constraints
 ├── scripts/       Schema/YAML validation, executable CI, regression tests
-└── skills/        ship-init, formal-verification, agent-readiness
+└── skills/        ship-init, formal-verification, agent-readiness, product-*
 ```
 
 </details>
