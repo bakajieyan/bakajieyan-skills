@@ -1,0 +1,19 @@
+---
+description: "Shape constraints: strategy then grayscale flows then look, AI answers a person can check, designed failure states, and redesigns that keep every weekly job. Use when designing screens, AI features, visual direction, or a redesign."
+alwaysApply: false
+id: product-shape
+title: "Product shape"
+category: product
+order: 23
+---
+
+# Product shape
+
+Procedure: [product-shape](../skills/product-shape/SKILL.md).
+
+1. Order is foundation, then flows and grayscale wireframes checked against a signed strategy, then look. A request is a symptom; ask why until the cause is earlier in the experience.
+2. Decide what an AI answer becomes, then what the person confirms, then where chat sits. Answers are scannable and sourced. Chat sits beside the work. Generation follows a plan the person can see.
+3. Every step says what happened, how to undo it, and what is next. Empty, error, and failure states get the same care as success. The same fact uses one pattern across the product.
+4. Before any visual prompt, write what premium means to this buyer, feed real references, and include one decision only this product would make. The site uses the product's real parts. Health, money, and law are judged as if the look is the substance.
+5. Before a redesign, map each group's weekly jobs. Each job still exists, works, and is findable. Relearning gets a way to bend the new UI back, and the rollout is phased while the new version is faster.
+6. Bet against the category assumption the leader's business cannot drop.
