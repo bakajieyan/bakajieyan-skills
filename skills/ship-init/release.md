@@ -1,20 +1,23 @@
 # Release — this repo
 
-<!-- Written by /ship init. Agents read this before promoting or tagging. -->
+<!-- Written by /ship init. Agents read this before merging or tagging. -->
 <!-- When copying to docs/agents/release.md, change the policy link target to
 ../../ship/references/ship/release-lifecycle.md and adapt branch names to repo policy. -->
 
 **Policy:** [`../../references/ship/release-lifecycle.md`](../../references/ship/release-lifecycle.md) · host configuration
 
-## Branches
+## Trunk-based development
 
 | Branch | Role |
 | ------ | ---- |
-| `dev` | Integration — default `/ship` `base_ref` |
-| `staging` | QA / UAT |
-| `main` | Production — **only** branch Release Please watches |
+| `main` | Trunk: production, default `/ship` `base_ref`, always green and releasable — the **only** long-lived branch and the only one Release Please watches |
+| `feature/*` · `fix/*` · `hotfix/*` | One unit each, cut from `main`, landed within about a day; each gets an isolated preview deployment for QA/UAT |
+| `release/x.y` | Optional, cut from a tag only to patch an older supported version; fixes land on `main` first, then are cherry-picked |
 
-Promote the same commits: `feature/*` → `dev` → `staging` → `main`. Rebase and Merge. ⊥ cherry-pick. ⊥ skip an env.
+- Squash merge with a Conventional Commit title. Rebase onto `main` daily and before review.
+- A multi-unit change lands as a stack of unit PRs, bottom-up, each as soon as it is verified.
+- Unfinished user-facing work merges dark behind a flag with an owner, a removal unit and a removal date.
+- A red `main` stops the line: fix forward within minutes or revert the offending commit.
 
 ## Release Please
 
@@ -26,21 +29,23 @@ Promote the same commits: `feature/*` → `dev` → `staging` → `main`. Rebase
 ## Local
 
 ```
-git checkout dev && git pull --ff-only
+git checkout main && git pull --ff-only
 git checkout -b feature/<ticket>-<slug>
-# land PR → dev (Rebase and Merge)
+git fetch origin && git rebase origin/main   # daily and before review
+# push → preview deploys → PR → squash merge to main
 ```
 
 These are examples, not authorization to switch a dirty/shared checkout.
-Push, merge, promotion and production deployment require explicit approval.
+Push, merge and production deployment require explicit approval.
 
 ## Deployment and observation
 
-Promote one immutable artifact from a recorded revision/lockfile/toolchain.
-Require staging smoke/critical journeys, protected production approval, rollout
-health signals and a recovery owner. Use progressive rollout/kill switches when
-supported. Record actual deployment/health evidence; Release Please tags and
-local green tests do not prove production success.
+Build one immutable artifact from a recorded revision/lockfile/toolchain.
+Require preview smoke/critical journeys on the branch, protected production
+approval, rollout health signals and a recovery owner. Use flags, canary or
+progressive rollout for what an isolated preview cannot prove. Record actual
+deployment/health evidence; Release Please tags and local green tests do not
+prove production success.
 
 Database changes need expand, migrate/backfill, validate and delayed contraction.
 Rollback is not assumed to restore deleted data; document recovery separately.

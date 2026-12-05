@@ -61,7 +61,12 @@ than advertise unavailable executables. Never replace an existing package manife
 - Lint/hooks: discover existing tools; choose one primary linter per language.
   Configure accepted staged hooks and document real commands in repo instructions.
   Host anti-slop/lint procedures are optional; no required sibling skill.
-- Branches: document existing policy or approved `dev -> staging -> main`.
+- Branches: document existing policy or approved
+  [trunk-based development](../../references/ship/release-lifecycle.md#trunk-based-development-default):
+  `main` as the only long-lived branch, branches living about a day with a
+  preview deployment each, squash merge, flags for unfinished work, CI on every
+  push to `main`. No `dev` or `staging` branch. Trunk-based development needs
+  the CI rail; without it, record the gap.
   Create local branches only when approved; do not push automatically.
 - CI: adapt [workflow](../../references/ship/init/ci.yml) to the lockfile,
   runtime and actual lint/type/test/build/security/compatibility commands.

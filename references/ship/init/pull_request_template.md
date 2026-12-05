@@ -33,8 +33,9 @@
 ## Compatibility, rollout and recovery
 
 <!-- API/schema consumers, migration/backfill order, flags, immutable artifact,
-staging/health checks, rollback or roll-forward trigger and responsible owner.
-Say not-requested when this PR does not deploy. -->
+preview link and checks, health checks, rollback or roll-forward trigger and
+responsible owner. Say not-requested when this PR does not deploy. -->
 
-**Base:** documented integration branch (`dev` default; hotfix production `main`).
-**Merge:** repository policy (default Rebase and Merge); required checks and independent review.
+**Base:** `main` (trunk, hotfixes included), the dependency's branch for a stacked unit, or the documented repository base.
+**Flag:** name and state (dark, on, removed), or none.
+**Merge:** repository policy (default Squash and Merge with a Conventional Commit title); required checks and independent review.

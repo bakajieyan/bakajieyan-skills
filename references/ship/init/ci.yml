@@ -4,7 +4,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [dev, staging, main]
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -52,4 +52,5 @@ jobs:
       - name: Governance and completion evidence
         run: node ship/scripts/ci.mjs validate .
       # Publish sanitized diagnostics/receipts under the repo retention policy.
+      # Preview deploys per branch/PR use isolated nonproduction config and creds.
       # Production deploy is separate: protected environment approval + scoped creds.

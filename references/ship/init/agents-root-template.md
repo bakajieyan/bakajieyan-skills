@@ -52,9 +52,10 @@ Everything below the line is the template.
 | Dev command | _TODO_ | e.g. `npm run dev` |
 | Check command | _TODO_ | lint + typecheck + test gate |
 | Run state | `.runs/ship/<id>/` | `state.json`, `prd.md`, reviews, validation and release evidence |
-| Integration branch | _TODO_ | default pack: `dev` |
-| Staging / production | _TODO_ | pack: `staging` → `main` + Release Please |
-| Release lifecycle | `<ship-root>/references/ship/release-lifecycle.md` | rebase · promote · Release Please |
+| Base branch | _TODO_ | default pack: trunk-based on `main`, the only long-lived branch; branches live about a day |
+| Feature flags | _TODO_ | Where flags live, owner and removal convention |
+| Preview / production | _TODO_ | pack: preview deployment per branch → `main` (production) + Release Please |
+| Release lifecycle | `<ship-root>/references/ship/release-lifecycle.md` | trunk-based · branch preview · squash to `main` · Release Please |
 | Governance | `<ship-root>/references/ship/init/ci/` | policy, schema, and CI evidence scripts |
 
 ## Commands
