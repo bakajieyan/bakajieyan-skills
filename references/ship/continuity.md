@@ -29,6 +29,7 @@ These `result` values are reserved because [flow metrics](#flow-metrics) count t
 | `answered` | The form's answers arrived; one row per answered form |
 | `provisional` | A two-way door decided on its recommendation after clarify, pending confirmation in the next form |
 | `overturned` | The human chose differently on a provisional decision; the revert follows as a normal fix |
+| `landed` | A unit PR merged to `main`; one row per landing, evidence is the merge SHA |
 | `released` | The change reached production under an authorized release |
 A wrong row is superseded by a new row, never edited. When a new session adds to an
 existing trail, its first row uses phase `start` and names the agent or session.
@@ -51,11 +52,13 @@ node <ship-root>/scripts/flow.mjs .runs/ship/<id>
 ```
 
 It writes `<run_dir>/flow.json`: `lead_time_ms` (first trail row to `released`, or
-`null`), `elapsed_ms`, `human_touches`, `pauses`, `open_pauses`, `decision_wait_ms`
+`null`), `landings` and `first_landing_ms` (first trail row to the first `landed`,
+or `null`), `elapsed_ms`, `human_touches`, `pauses`, `open_pauses`, `decision_wait_ms`
 and `human_wait_share`, `provisional_decisions` and `overturned_decisions`, loop
 iterations from `state.json`, `units_done`, and `fast_loop_ms` from `baseline.json`.
 The close-out report quotes them as measured. A high wait share points at decision
-speed; many overturned provisional decisions mean a door was mis-tagged; repeated
+speed; one landing at the very end of a multi-unit run means it did not work
+trunk-based; many overturned provisional decisions mean a door was mis-tagged; repeated
 review-fix loops or a slow fast loop are retro and [readiness](on-ramps.md#readiness)
 candidates. Numbers describe this run; they are never a target to game.
 

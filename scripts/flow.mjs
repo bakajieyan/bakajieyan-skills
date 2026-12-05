@@ -41,6 +41,7 @@ const baseline = readJson("baseline.json");
 const startedAt = rows[0].ts;
 const endedAt = rows.at(-1).ts;
 const released = rows.find((row) => row.result === "released");
+const firstLanding = rows.find((row) => row.result === "landed");
 const elapsed = endedAt - startedAt;
 const iteration = (name) => state.loops?.[name]?.iteration ?? 0;
 
@@ -50,6 +51,8 @@ const flow = {
   elapsed_ms: elapsed,
   released_at: released ? new Date(released.ts).toISOString() : null,
   lead_time_ms: released ? released.ts - startedAt : null,
+  landings: count("landed"),
+  first_landing_ms: firstLanding ? firstLanding.ts - startedAt : null,
   human_touches: count("answered"),
   pauses: count("awaiting-human"),
   open_pauses: openPauses.length,

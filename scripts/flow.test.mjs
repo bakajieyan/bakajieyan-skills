@@ -29,6 +29,8 @@ test("should derive lead time, human touches and decision wait when the trail ha
     ["2026-12-01T01:00:00.000Z", "5", "[two-way] cache key shape", "recommended", "design.json", "provisional"],
     ["2026-12-01T02:00:00.000Z", "4", "[one-way] PRD approval", "gate", "prd.md", "awaiting-human"],
     ["2026-12-01T02:30:00.000Z", "4", "PRD approved", "form", "state.json", "answered"],
+    ["2026-12-01T03:00:00.000Z", "11", "unit u1 merged to main", "verdict PASS", "abc123", "landed"],
+    ["2026-12-01T04:00:00.000Z", "11", "unit u2 merged to main", "verdict PASS", "def456", "landed"],
     ["2026-12-01T05:00:00.000Z", "11", "deployed to production", "authorized", "release.json", "released"],
     ["2026-12-01T06:00:00.000Z", "11", "close", "done", "-", "complete"],
   ], {
@@ -41,6 +43,8 @@ test("should derive lead time, human touches and decision wait when the trail ha
   const written = JSON.parse(readFileSync(join(dir, "flow.json"), "utf8"));
   assert.deepEqual(JSON.parse(result.stdout), written);
   assert.equal(written.lead_time_ms, 5 * 3600_000);
+  assert.equal(written.landings, 2);
+  assert.equal(written.first_landing_ms, 3 * 3600_000);
   assert.equal(written.elapsed_ms, 6 * 3600_000);
   assert.equal(written.human_touches, 2);
   assert.equal(written.pauses, 2);
@@ -67,6 +71,8 @@ test("should leave lead time null and count an open pause when the run has not r
   const written = JSON.parse(result.stdout);
   assert.equal(written.released_at, null);
   assert.equal(written.lead_time_ms, null);
+  assert.equal(written.landings, 0);
+  assert.equal(written.first_landing_ms, null);
   assert.equal(written.open_pauses, 1);
   assert.equal(written.decision_wait_ms, 0);
   assert.equal(written.overturned_decisions, 1);
