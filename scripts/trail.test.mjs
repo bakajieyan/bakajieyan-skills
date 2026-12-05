@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
@@ -40,6 +40,33 @@ test("should not duplicate a row when the same command runs twice", (t) => {
 
   const lines = readFileSync(file, "utf8").trimEnd().split("\n");
   assert.equal(lines.length, 3);
+});
+
+test("should append a batch of rows from a file in one command", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "ship-trail-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, "decisions.tsv");
+  const rows = join(dir, "rows.json");
+  writeFileSync(rows, `\uFEFF${JSON.stringify([
+    ["review", "standards seat: M=4", "repros re-run", "agent abc", "logged"],
+    ["review", "standards seat: M=4", "repros re-run", "agent abc", "logged"],
+    ["prd", "revision 3; AC-3 \"hand-off\"", "reconcile", "prd.md", "done"],
+  ])}`, "utf8");
+
+  const result = append(file, "--rows", rows);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /appended 2 of 3/);
+  const lines = readFileSync(file, "utf8").trimEnd().split("\n");
+  assert.equal(lines.length, 3);
+  assert.equal(lines[2].split("\t")[2], "revision 3; AC-3 \"hand-off\"");
+});
+
+test("should refuse a malformed batch", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "ship-trail-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const rows = join(dir, "rows.json");
+  writeFileSync(rows, JSON.stringify([["review", "too few cells"]]), "utf8");
+  assert.notEqual(append(join(dir, "decisions.tsv"), "--rows", rows).status, 0);
 });
 
 test("should refuse a row with missing cells", () => {

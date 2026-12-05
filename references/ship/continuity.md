@@ -14,8 +14,10 @@ tabs and newlines, and neutralizes spreadsheet-formula prefixes:
 node <ship-root>/scripts/trail.mjs .runs/ship/<id>/decisions.tsv <phase> "<decision>" "<why>" "<evidence>" "<result>"
 ```
 
-A retried command that would append a row identical to the last one is skipped,
-so a re-run after a permission prompt cannot duplicate the trail.
+Several rows go in one call: write a JSON array of five-cell arrays with the file
+tool, then run `node <ship-root>/scripts/trail.mjs <decisions.tsv> --rows <rows.json>`.
+A row identical to the one before it is skipped, so a re-run after a permission
+prompt cannot duplicate the trail.
 
 Log forks chosen, units completed with their check result, pivots and reverts with
 their trigger, blockers, gates fixed and human decisions received. Skip the trivial.
