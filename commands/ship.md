@@ -66,6 +66,8 @@ Required approvals: product scope/PRD (including test seams) before implementati
 
 Use `.runs/ship/<id>/`, with `.runs/ship/ACTIVE` containing only the ID. Never write a repo-root planning document during a run.
 
+Write run and repository files with the host file tool or the bundle scripts, never shell redirection or `Set-Content`: some shells write UTF-16 or a BOM, or bind a path as the value. `node <ship-root>/scripts/state.mjs` sets ACTIVE (`activate <id>`), records an integrated unit idempotently (`unit-done <state> <unit>`) and reports counts (`summary <state>`); quote progress from it, never from memory. Commit messages go through a file (`git commit -F`).
+
 Each run artifact has one owner; see the [artifact table](../references/ship/artifacts.md) before creating or merging one. Only the parent writes `state.json`.
 
 State uses snake_case. `pipeline_mode` is `prd` for every delivery path or `init`.
