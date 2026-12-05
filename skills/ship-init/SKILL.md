@@ -45,6 +45,7 @@ Copy/adapt only missing files from the bundled presets:
 | Manifest/lockfile/runtime | Match chosen stack; JS/TS presets only for JS/TS, no invented package manager |
 | GitHub issue/PR templates, dependabot | Only for a GitHub remote; adapt ecosystem |
 | Knowledge index | [knowledge guide](../../references/ship/okf-write.md); reuse existing root |
+| Command permissions | [preset](../../references/ship/init/permissions.json) merged into the host's per-repository permissions file, `<ship-root>` replaced; bookkeeping scripts only |
 
 Language configs/source directories are created only when the chosen stack
 requires them. Never invent a second app/architecture tree.

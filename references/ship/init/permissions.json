@@ -1,0 +1,16 @@
+{
+  "terminalAllowlist": [
+    "node <ship-root>/scripts/trail.mjs",
+    "node <ship-root>/scripts/state.mjs",
+    "node <ship-root>/scripts/flow.mjs",
+    "node <ship-root>/hooks/should_continue.mjs"
+  ],
+  "autoRun": {
+    "allow_instructions": [
+      "Auto-approve a single node command that runs one of the /ship bundle's bookkeeping scripts: <ship-root>/scripts/trail.mjs, <ship-root>/scripts/state.mjs, <ship-root>/scripts/flow.mjs or <ship-root>/hooks/should_continue.mjs. They only read the repository and write under .runs/ship/."
+    ],
+    "block_instructions": [
+      "Still ask when a /ship bookkeeping command is chained with another command, redirects output, or targets a path outside .runs/ship/."
+    ]
+  }
+}

@@ -57,6 +57,12 @@ point at retired names: `ship-spec` -> `ship-prd`, `ship-spec-review` ->
 phase numbers (execute 7, review 8, verify 9) use 8, 9 and 10. Run the hook
 self-check after updating an installed router.
 
+When the host reads a per-repository command permissions file, merge the
+[permissions preset](init/permissions.json) into it with `<ship-root>` replaced by
+the install path. It allowlists only the bookkeeping scripts (trail, state, flow,
+router check), so routine run updates stop asking for approval; never widen it to
+`node` alone or to scripts that run repository commands.
+
 ## Upgrade existing runs
 
 Existing run files are never silently rewritten, and no old run artifact is deleted.

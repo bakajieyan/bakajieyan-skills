@@ -30,5 +30,6 @@ Copied (then adapted) by [`ship-init`](../../../skills/ship-init/SKILL.md) when 
 | [`ci.yml`](ci.yml) | `.github/workflows/ci.yml` |
 | [`release-please-config.json`](release-please-config.json) | repo root |
 | [`.release-please-manifest.json`](.release-please-manifest.json) | repo root |
+| [`permissions.json`](permissions.json) | The host's per-repository command permissions file, merged with existing entries and `<ship-root>` replaced; skip when the host has no such file |
 
 Lifecycle: [`../release-lifecycle.md`](../release-lifecycle.md). Lint setup is host-specific. The root agent template and governance job scripts are included in this bundle; CI scripts are in [`ci/`](ci/).
