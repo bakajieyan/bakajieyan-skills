@@ -87,5 +87,6 @@ or credentials block the corresponding rail, not a success-shaped fallback.
 
 State uses `pipeline_mode: init`, `path: init`, reserved run-local `prd_path`
 (no file required), and all delivery-only phases `skip`. Parent writes
-verification evidence and final disposition. Ask before committing init; push/
+verification evidence and final disposition. Init completes on its verified
+rails; delivery governance evidence (`governance_pass`) does not apply to it. Ask before committing init; push/
 branch protection/deployment require separate authorization.

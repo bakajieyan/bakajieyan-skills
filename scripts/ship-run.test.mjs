@@ -221,6 +221,13 @@ test("init does not require product approval", () => {
   assert.deepEqual(result.dispatch, ["parent"]);
 });
 
+test("init completes on verified rails without delivery governance", () => {
+  const init = { pipeline_mode: "init", path: "init", status: "complete", gates: { prd_approved: false } };
+  assert.equal(shouldContinue(stateAt(ALL_DONE, init)).stop_reason, "complete");
+  assert.equal(shouldContinue(stateAt(ALL_DONE, { ...init, pipeline_mode: "prd", path: "full" })).stop_reason,
+    "invalid-state");
+});
+
 test("human pauses and terminal states retain their behavior", () => {
   for (const status of ["awaiting-human", "complete", "failed"]) {
     const result = shouldContinue(stateAt(status === "complete" ? ALL_DONE : EXECUTE, {

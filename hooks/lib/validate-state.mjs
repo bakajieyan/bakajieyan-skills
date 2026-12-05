@@ -61,7 +61,8 @@ export function stateErrors(state) {
     if (Object.values(state.phases).some((phase) => phase !== "done" && phase !== "skip")) {
       errors.push("complete requires all phases done or skip");
     }
-    if (!state.gates.governance_pass || state.frontier.length ||
+    const governed = state.pipeline_mode === "init" || state.gates.governance_pass;
+    if (!governed || state.frontier.length ||
         Object.values(units).some((unit) => unit.status !== "done" && unit.status !== "skip")) {
       errors.push("complete requires governance and finished units");
     }
