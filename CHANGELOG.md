@@ -6,6 +6,32 @@ Conventional Commits on `main`. Each release opens with its highlights, then any
 behavior changes and upgrade steps, then every commit by type. The README's
 Release section explains how commit types map to version bumps.
 
+## [1.4.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.3.0...bakajieyan-skills-v1.4.0) (2026-12-05)
+
+
+### Features
+
+* **release:** generate changelog highlights from commit trailers ([b06455b](https://github.com/bakajieyan/skills/commit/b06455b2fa8c763824c1af6ae304452cb769bc52))
+* **triage:** merge duplicate issues across the backlog ([42b29f3](https://github.com/bakajieyan/skills/commit/42b29f3b463905a16e05b3d5450f55b6dee50153))
+
+
+### Bug Fixes
+
+* **release:** keep trailer order within a commit ([f4e0a73](https://github.com/bakajieyan/skills/commit/f4e0a73518ec9ea51d08dd10395e8a7cd5198d8d))
+
+
+### Documentation
+
+* **changelog:** add highlights, behavior changes and upgrade notes ([a1f9309](https://github.com/bakajieyan/skills/commit/a1f93095dd743db7f0e058eb0d24a166b2dd3148))
+* **readme:** document release note trailers ([c5038cd](https://github.com/bakajieyan/skills/commit/c5038cd6e86f6dc12955be4cf6bc80a7b574831d))
+* **readme:** explain how commits shape changelog entries ([fa3e53f](https://github.com/bakajieyan/skills/commit/fa3e53ff66e000ddbb3548593f6e236143f5560d))
+
+
+### Continuous Integration
+
+* **release:** list refactor, test, build and ci changes in the changelog ([30c8c75](https://github.com/bakajieyan/skills/commit/30c8c753fb21c6ed36c1b9e573ed09471250ca99))
+* **release:** remind release PRs to add highlights ([bc95a32](https://github.com/bakajieyan/skills/commit/bc95a32e2e169a7013f457b8c1dc06436e170cc8))
+
 ## [1.3.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.2.0...bakajieyan-skills-v1.3.0) (2026-12-05)
 
 **Highlights**
