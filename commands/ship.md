@@ -79,7 +79,7 @@ marks Phase 7 `skip`; advanced and formal runs cannot skip it.
 For init, `prd_path` points to the reserved run-local path but no PRD file is required.
 See the [example state](../references/ship/state.example.json).
 
-Restore the locked validators with `npm ci` from the bundle root first.
+Restore the locked validators with `npm ci` from the bundle root when its `node_modules` is missing.
 All routing validates full state schema and dependency consistency; malformed
 counts/phases, escaped paths, missing pause details and invalid unit graphs stop.
 Risk 5 additionally needs `gates.risk_approved`, backed by explicit approval evidence.
