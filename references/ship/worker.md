@@ -31,6 +31,8 @@ only by saying so explicitly.
 - Evidence is a command with its output, a `path:line` or an artifact path. Label
   any other claim as inferred or a guess.
 - Put long logs and tables in a file and return the path.
+- Update run JSON such as your `units/<id>.json` receipt with
+  `node <ship-root>/scripts/json.mjs set <file> path=value...`.
 - Write files with the host file tool, never shell redirection or `Set-Content`:
   some shells write UTF-16 or a BOM, or bind a path as the value. Commit
   messages go through a file (`git commit -F`).

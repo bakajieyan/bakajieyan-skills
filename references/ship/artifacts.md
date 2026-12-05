@@ -2,6 +2,8 @@
 
 Every file under `.runs/ship/<id>/` and the repository files a run maintains, with its owner. Read when creating or merging an artifact.
 
+Edit run JSON with `scripts/json.mjs` (`set <file> path=value...`, `put <file> <source.json>`, `get <file> <path>`), never by hand or shell redirection. It only accepts files under `.runs/ship/`, writes atomically, is safe to retry, and validates `tests.json`, `verification/report.json` and `governance/*.json` against their schemas before writing; `state.json` goes through `scripts/state.mjs`.
+
 | Artifact | Owner / purpose |
 | -------- | --------------- |
 | `state.json` | Parent only: phases, approvals, gate counts, units, leases; created with the file tool, then edited only through `scripts/state.mjs` (`set`, `pause`, `resume`, `unit-done`) |
