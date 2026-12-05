@@ -72,6 +72,65 @@ test("unit-done refuses unknown units and leaves state untouched", (t) => {
   assert.equal(readFileSync(file, "utf8"), before);
 });
 
+test("set applies several typed assignments in one validated write", (t) => {
+  const { dir, file } = setup(t);
+  const gate = join(dir, "gate.json");
+  writeFileSync(gate, JSON.stringify({ critical: 0, high: 2, med: 1 }), "utf8");
+  const result = run(dir, "set", file, "phases.1=done", "phases.2=active", "loops.review_fix.iteration=2",
+    "gates.prd_approved=true", `gates.code_review=@${gate}`);
+  assert.equal(result.status, 0, result.stderr);
+  const state = JSON.parse(readFileSync(file, "utf8"));
+  assert.equal(state.phases["1"], "done");
+  assert.equal(state.phases["2"], "active");
+  assert.equal(state.loops.review_fix.iteration, 2);
+  assert.equal(state.gates.prd_approved, true);
+  assert.deepEqual(state.gates.code_review, { critical: 0, high: 2, med: 1 });
+  assert.deepEqual(JSON.parse(result.stdout).set.length, 5);
+  assert.equal(JSON.parse(run(dir, "get", file, "phases.2").stdout), "active");
+});
+
+test("set is a no-op on retry and keeps updated_at", (t) => {
+  const { dir, file } = setup(t);
+  assert.equal(run(dir, "set", file, "phases.1=done").status, 0);
+  const before = readFileSync(file, "utf8");
+  const again = run(dir, "set", file, "phases.1=done");
+  assert.equal(JSON.parse(again.stdout).changed, false);
+  assert.equal(readFileSync(file, "utf8"), before);
+});
+
+test("set refuses schema violations and unsafe paths without writing", (t) => {
+  const { dir, file } = setup(t);
+  const before = readFileSync(file, "utf8");
+  const invalid = run(dir, "set", file, "status=apparently-done");
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /invalid state/);
+  assert.notEqual(run(dir, "set", file, "__proto__.polluted=true").status, 0);
+  assert.notEqual(run(dir, "set", file, "no-equals-sign").status, 0);
+  assert.equal(readFileSync(file, "utf8"), before);
+});
+
+test("pause records every question and resume clears it, both safe to retry", (t) => {
+  const { dir, file } = setup(t);
+  const awaiting = join(dir, "awaiting.json");
+  writeFileSync(awaiting, JSON.stringify({
+    reason: "product-choice", blocked_on: "clarify round 1",
+    questions: [{ id: "scope", prompt: "Choose scope", options: ["narrow", "wide"], recommend: "narrow" }],
+  }), "utf8");
+
+  assert.equal(run(dir, "pause", file, awaiting).status, 0);
+  const paused = JSON.parse(readFileSync(file, "utf8"));
+  assert.equal(paused.status, "awaiting-human");
+  assert.equal(paused.awaiting_human.questions[0].recommend, "narrow");
+  assert.ok(paused.awaiting_human.asked_at);
+  assert.equal(JSON.parse(run(dir, "pause", file, awaiting).stdout).changed, false);
+
+  assert.equal(run(dir, "resume", file).status, 0);
+  const resumed = JSON.parse(readFileSync(file, "utf8"));
+  assert.equal(resumed.status, "in-progress");
+  assert.equal(resumed.awaiting_human, null);
+  assert.equal(JSON.parse(run(dir, "resume", file).stdout).changed, false);
+});
+
 test("summary reports counts from state", (t) => {
   const { dir, file } = setup(t);
   const summary = JSON.parse(run(dir, "summary", file).stdout);

@@ -4,7 +4,7 @@ Every file under `.runs/ship/<id>/` and the repository files a run maintains, wi
 
 | Artifact | Owner / purpose |
 | -------- | --------------- |
-| `state.json` | Parent only: phases, approvals, gate counts, units, leases; unit completion through `scripts/state.mjs unit-done` |
+| `state.json` | Parent only: phases, approvals, gate counts, units, leases; created with the file tool, then edited only through `scripts/state.mjs` (`set`, `pause`, `resume`, `unit-done`) |
 | `../ACTIVE` | Parent, through `scripts/state.mjs activate <id>`: the selected run ID only |
 | `baseline.json` | Parent/setup: starting revision, dirty files, existing tooling and failures |
 | `checklist.json` | Parent: selected detailed gates, applicability rationale, owner, evidence and blocked/passed state |

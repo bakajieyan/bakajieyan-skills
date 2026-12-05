@@ -66,7 +66,7 @@ Required approvals: product scope/PRD (including test seams) before implementati
 
 Use `.runs/ship/<id>/`, with `.runs/ship/ACTIVE` containing only the ID. Never write a repo-root planning document during a run.
 
-Write run and repository files with the host file tool or the bundle scripts, never shell redirection or `Set-Content`: some shells write UTF-16 or a BOM, or bind a path as the value. `node <ship-root>/scripts/state.mjs` sets ACTIVE (`activate <id>`), records an integrated unit idempotently (`unit-done <state> <unit>`) and reports counts (`summary <state>`); quote progress from it, never from memory. Commit messages go through a file (`git commit -F`). Run each bundle script as one literal command starting `node <ship-root>/`, with no shell variables or chaining, so a host allowlist prefix matches it; batch trail rows with `--rows`.
+Write run and repository files with the host file tool or the bundle scripts, never shell redirection or `Set-Content`: some shells write UTF-16 or a BOM, or bind a path as the value. After creating `state.json`, edit it only through `node <ship-root>/scripts/state.mjs`, which validates, writes atomically and is safe to retry: `set <state> path=value...` (`@file.json` for long values), `pause <state> <awaiting.json>`, `resume`, `unit-done`, `activate <id>`, and `summary`; quote progress from it, never from memory. Commit messages go through a file (`git commit -F`). Run each bundle script as one literal command starting `node <ship-root>/`, with no shell variables or chaining, so a host allowlist prefix matches it; batch trail rows with `--rows`.
 
 Each run artifact has one owner; see the [artifact table](../references/ship/artifacts.md) before creating or merging one. Only the parent writes `state.json`.
 
