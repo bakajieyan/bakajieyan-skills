@@ -6,13 +6,13 @@ Use the OKF v0.2 shape below. `/ship` writes durable, proven knowledge for the n
 
 | Prefer if present | Else create |
 | ----------------- | ----------- |
-| `Knowledge/index.md` · `knowledge/index.md` · `docs/knowledge/index.md` · `okf/index.md` | **`Knowledge/index.md`** |
+| `knowledge/index.md` · `Knowledge/index.md` · `docs/knowledge/index.md` · `okf/index.md` | **`knowledge/index.md`** |
 
-One root. Never add `Knowledge/` beside an existing other root.
+One root. Never add `knowledge/` beside an existing other root.
 
 ## Init
 
-No OKF root → copy [`init/knowledge-index.md`](init/knowledge-index.md) → `Knowledge/index.md`.
+No OKF root → copy [`init/knowledge-index.md`](init/knowledge-index.md) → `knowledge/index.md`.
 
 Bundle-root `index.md` frontmatter is only `okf_version: "0.2"`. No `type` / `title` on the index. Body = headings + `* Title - description`. Keep existing valid metadata/content; do not mass-rewrite an existing bundle.
 
@@ -20,7 +20,7 @@ Bundle-root `index.md` frontmatter is only `okf_version: "0.2"`. No `type` / `ti
 
 When the unit adds a `.port` / `.adapter` / `.repository` / `.gateway` / `.use-case` / `.entity` / `.value-object` (or repo suffix equivalent):
 
-1. Concept id = bundle-relative path minus `.md`. Reuse an existing concept for the module; otherwise create `<discovered-root>/<slug>.md` (slug = unit ID kebab). `Knowledge/` is only the fallback root.
+1. Concept id = bundle-relative path minus `.md`. Reuse an existing concept for the module; otherwise create `<discovered-root>/<slug>.md` (slug = unit ID kebab). `knowledge/` is only the fallback root.
 2. Concept frontmatter (`type` required; `okf_version` only on root index):
 
 ```yaml

@@ -48,7 +48,7 @@ Everything below the line is the template.
 | Lint commands | `docs/agents/lint.md` | Filled by `/ship init` from installed repository tooling |
 | Apps / packages | _TODO_ | |
 | Folder blueprint | _TODO_ | Durable repository layout doc |
-| OKF index | `Knowledge/index.md` | Written by `/ship init`; execute appends concepts |
+| OKF index | `knowledge/index.md` | Written by `/ship init`; execute appends concepts |
 | Dev command | _TODO_ | e.g. `npm run dev` |
 | Check command | _TODO_ | lint + typecheck + test gate |
 | Run state | `.runs/ship/<id>/` | `state.json`, `prd.md`, reviews, validation and release evidence |
