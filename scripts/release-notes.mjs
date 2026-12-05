@@ -39,9 +39,9 @@ function previousTag() {
 function collect(range) {
   const notes = {};
   for (const [key] of LISTS) {
-    const raw = git("log", range, `--format=%(trailers:key=${key},valueonly,separator=%x1e)%x1f`);
+    const raw = git("log", "--reverse", range, `--format=%(trailers:key=${key},valueonly,separator=%x1e)%x1f`);
     const values = raw.split(/[\x1e\x1f]/).map((value) => value.replace(/\s+/g, " ").trim()).filter(Boolean);
-    notes[key] = [...new Set(values.reverse())];
+    notes[key] = [...new Set(values)];
   }
   return notes;
 }

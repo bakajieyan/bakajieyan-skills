@@ -30,7 +30,7 @@ function setup(t) {
   commit("feat: first\n\nHighlight: Released before the tag; must not appear.");
   git("tag", "v1.0.0");
   commit("feat(a): add a\n\nBody text.\n\nHighlight: **A.** Adds a.\nUpgrade: Update the bundle.");
-  commit("fix(b): fix b\n\nBehavior-change: B now defaults to main.\nHighlight: **B.** Fixes b.\nUpgrade: Update the bundle.");
+  commit("fix(b): fix b\n\nBehavior-change: B now defaults to main.\nHighlight: **B.** Fixes b.\nHighlight: **C.** Then c.\nUpgrade: Update the bundle.");
   commit("chore(main): release 1.1.0");
   writeFileSync(join(dir, "CHANGELOG.md"), entry, "utf8");
   return dir;
@@ -42,7 +42,7 @@ test("writes trailer notes into the newest entry only, oldest first and deduplic
   assert.equal(result.status, 0, result.stderr);
   const text = readFileSync(join(dir, "CHANGELOG.md"), "utf8");
   const newest = text.slice(text.indexOf("## [1.1.0]"), text.indexOf("## [1.0.0]"));
-  assert.match(newest, /\*\*Highlights\*\*\n\n- \*\*A\.\*\* Adds a\.\n- \*\*B\.\*\* Fixes b\./);
+  assert.match(newest, /\*\*Highlights\*\*\n\n- \*\*A\.\*\* Adds a\.\n- \*\*B\.\*\* Fixes b\.\n- \*\*C\.\*\* Then c\./);
   assert.match(newest, /\*\*Behavior changes\*\*\n\n- B now defaults to main\./);
   assert.equal(newest.match(/Update the bundle/g).length, 1);
   assert.ok(newest.indexOf("**Highlights**") < newest.indexOf("### Features"));
