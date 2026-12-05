@@ -8,6 +8,21 @@ Release section explains how commit types map to version bumps.
 
 ## [1.4.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.3.0...bakajieyan-skills-v1.4.0) (2026-12-05)
 
+<!-- release-notes:start -->
+**Highlights**
+
+- **Duplicate triage.** `/ship triage duplicates` groups the open backlog by meaning, keeps the most detailed issue and closes the rest with links after one approval form.
+- **Complete, readable changelog.** Every commit type now appears, and each release opens with highlights, behavior changes and upgrade steps.
+- **Notes from commit trailers.** `Highlight:`, `Behavior-change:` and `Upgrade:` trailers are collected into the release PR's changelog automatically.
+
+**Behavior changes**
+
+- `refactor:`, `test:`, `build:` and `ci:` commits now appear in the changelog and trigger patch releases.
+
+**Upgrading**
+
+- Update the bundle; `/ship triage duplicates` needs no configuration.
+<!-- release-notes:end -->
 
 ### Features
 
