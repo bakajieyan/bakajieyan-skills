@@ -28,6 +28,20 @@ test("should write a header once and keep every row on one tab-separated line", 
   assert.deepEqual(lines[2].split("\t").slice(2), ["'=HYPERLINK(1)", "'-2+3", "'@x", "'+y"]);
 });
 
+test("should not duplicate a row when the same command runs twice", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "ship-trail-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, "decisions.tsv");
+  const row = ["execute", "merged unit a", "green", "abc123", "done"];
+
+  assert.equal(append(file, ...row).status, 0);
+  assert.equal(append(file, ...row).status, 0);
+  assert.equal(append(file, "execute", "merged unit b", "green", "def456", "done").status, 0);
+
+  const lines = readFileSync(file, "utf8").trimEnd().split("\n");
+  assert.equal(lines.length, 3);
+});
+
 test("should refuse a row with missing cells", () => {
   const result = append(join(tmpdir(), "unused.tsv"), "plan", "only decision");
   assert.notEqual(result.status, 0);

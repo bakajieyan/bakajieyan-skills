@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const HEADER = ["ts", "phase", "decision", "why", "evidence", "result"];
@@ -15,6 +15,13 @@ const clean = (cell) => {
   return /^[=+\-@]/.test(flat) ? `'${flat}` : flat;
 };
 
+const row = cells.map(clean).join("\t");
 mkdirSync(dirname(file), { recursive: true });
-const header = existsSync(file) ? "" : `${HEADER.join("\t")}\n`;
-appendFileSync(file, `${header}${[new Date().toISOString(), ...cells.map(clean)].join("\t")}\n`, "utf8");
+const exists = existsSync(file);
+const last = exists ? readFileSync(file, "utf8").trimEnd().split("\n").at(-1) : "";
+if (last.slice(last.indexOf("\t") + 1) === row) {
+  console.log("trail: identical to the last row; not appended");
+} else {
+  const header = exists ? "" : `${HEADER.join("\t")}\n`;
+  appendFileSync(file, `${header}${new Date().toISOString()}\t${row}\n`, "utf8");
+}

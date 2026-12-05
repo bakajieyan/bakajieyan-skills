@@ -14,6 +14,9 @@ tabs and newlines, and neutralizes spreadsheet-formula prefixes:
 node ship/scripts/trail.mjs .runs/ship/<id>/decisions.tsv <phase> "<decision>" "<why>" "<evidence>" "<result>"
 ```
 
+A retried command that would append a row identical to the last one is skipped,
+so a re-run after a permission prompt cannot duplicate the trail.
+
 Log forks chosen, units completed with their check result, pivots and reverts with
 their trigger, blockers, gates fixed and human decisions received. Skip the trivial.
 These `result` values are reserved because [flow metrics](#flow-metrics) count them:
