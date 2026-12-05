@@ -358,13 +358,35 @@ from Conventional Commits on `main`:
 
 | Commit | Version bump |
 | ------ | ------------ |
-| `fix:` | patch |
+| `fix:`, `perf:`, `revert:`, `docs:`, `refactor:`, `test:`, `build:`, `ci:` | patch, each in its own changelog section |
 | `feat:` | minor |
 | `feat!:` or `BREAKING CHANGE:` | minor while pre-1.0, then major |
+| `chore:`, `style:` | none; hidden from the changelog |
 
 Config lives in `release-please-config.json` and `.release-please-manifest.json`;
 the workflow is `.github/workflows/release-please.yml`. Each release also bumps
 the version printed in the banner and the footer of this README.
+
+The changelog shows one line per commit, built from the subject line only; commit
+bodies never appear. To make entries richer:
+
+- **One change per commit**, with a subject that says what changed for the reader.
+- **Reference issues** with `Closes #12` or `Refs #12` in the body; the entry links
+  the issue.
+- **Several changes in one commit** go as extra Conventional Commit lines at the
+  bottom of the message, after the body; each becomes its own entry:
+
+  ```text
+  feat(triage): merge duplicate issues across the backlog
+
+  Groups open issues by meaning and closes duplicates after one approval form.
+
+  fix(triage): keep the canonical issue open on re-runs
+  docs(readme): list the triage duplicates command
+  ```
+
+- **Fix a merged entry** by editing the merged PR's body with a
+  `BEGIN_COMMIT_OVERRIDE` ... `END_COMMIT_OVERRIDE` block (squash merges only).
 
 <p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
