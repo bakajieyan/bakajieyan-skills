@@ -3,7 +3,7 @@
   "release-type": "node",
   "include-v-in-tag": true,
   "bump-minor-pre-major": true,
-  "pull-request-footer": "Before merging, add a **Highlights** list under this version in `CHANGELOG.md` on this branch, plus **Behavior changes** and **Upgrading** lists when users must act. Release Please writes only the commit sections.",
+  "pull-request-footer": "Highlights, behavior changes and upgrade steps in `CHANGELOG.md` come from `Highlight:`, `Behavior-change:` and `Upgrade:` trailers in the released commits and are re-added after every update. Add a missing note as a trailer on a follow-up commit to `main`; hand edits on this branch are overwritten.",
   "changelog-sections": [
     { "type": "feat", "section": "Features" },
     { "type": "fix", "section": "Bug Fixes" },
