@@ -385,6 +385,18 @@ bodies never appear. To make entries richer:
   docs(readme): list the triage duplicates command
   ```
 
+- **Highlights, behavior changes and upgrade steps** come from commit trailers.
+  Add any of these lines in the last paragraph of a commit message, one per line;
+  after each Release Please run, `scripts/release-notes.mjs` collects them from
+  every commit since the last release and writes them at the top of the release
+  PR's changelog entry:
+
+  ```text
+  Highlight: **Duplicate triage.** Groups the backlog by meaning and closes duplicates with links.
+  Behavior-change: The default base branch is main (was dev).
+  Upgrade: Re-merge the permissions preset into each project.
+  ```
+
 - **Fix a merged entry** by editing the merged PR's body with a
   `BEGIN_COMMIT_OVERRIDE` ... `END_COMMIT_OVERRIDE` block (squash merges only).
 
