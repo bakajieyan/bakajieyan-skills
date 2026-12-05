@@ -31,6 +31,11 @@ only by saying so explicitly.
 - Evidence is a command with its output, a `path:line` or an artifact path. Label
   any other claim as inferred or a guess.
 - Put long logs and tables in a file and return the path.
+- Write files with the host file tool, never shell redirection or `Set-Content`:
+  some shells write UTF-16 or a BOM, or bind a path as the value. Commit
+  messages go through a file (`git commit -F`).
+- Read a large source only in the line ranges the brief names; ask the parent
+  for a range rather than paging the whole file.
 - A worker that starts another worker passes this first line on.
 - PRs follow [landing](landing.md#pull-request-shape). Workers never push, open,
   merge or force-push unless the brief carries that explicit authorization.
