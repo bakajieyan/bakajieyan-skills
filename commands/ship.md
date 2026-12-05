@@ -24,7 +24,7 @@ Accept an issue URL/ID, idea, `init`, `ops`, `hotfix`, `resume <run-id>`, or one
 four [on-ramps](../references/ship/on-ramps.md) that run before intake and hand off
 to the paths below: `wayfinder <idea>` charts a decision map for an effort too big
 and foggy for one session; `triage` moves raw incoming issues and external PRs
-to agent-ready briefs; `readiness [area]` audits how well the repository feeds
+to agent-ready briefs and merges duplicates; `readiness [area]` audits how well the repository feeds
 agents and turns accepted gaps into tickets; `prune` proposes deleting stale or
 redundant steering context. None creates a delivery run.
 Classify `work_type`: feature, bug, hotfix, refactor, performance, security, infrastructure, migration, or docs. Record owner, priority, impact, dependencies, affected packages/services/data, and evidence in `ticket.json`. Feature, bug, performance and refactor runs add the matching [work-type procedure](../references/ship/work-types.md); a hotfix follows the bug procedure. Two or more issues with ambiguous grouping require a batch/separate decision before branching.

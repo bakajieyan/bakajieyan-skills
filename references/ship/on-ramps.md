@@ -82,7 +82,7 @@ units and tickets from a decision map are already agent-ready.
 | Kind | Roles |
 | ---- | ----- |
 | Category | `bug`, `enhancement` |
-| State | `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` |
+| State | `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, `duplicate` |
 
 Each item carries one category and one state; map role names to the repository's
 existing labels. Every tracker comment the agent posts starts with
@@ -92,7 +92,8 @@ existing labels. Every tracker comment the agent posts starts with
    activity, oldest first, one line each.
 2. **Gather:** full body, comments, labels and prior triage notes (never re-ask a
    resolved question). Check redundancy by domain concept, not wording, and check
-   prior rejections in `.out-of-scope/`.
+   prior rejections in `.out-of-scope/`. A match becomes a `duplicate` proposal
+   handled as in [duplicates](#duplicates).
 3. **Recommend** category and state with reasoning in the maintainer's form.
 4. **Verify the claim:** reproduce a bug on its surface; for a PR, run the change.
    Report confirmed (with code path), failed, or insufficient detail.
@@ -104,6 +105,33 @@ existing labels. Every tracker comment the agent posts starts with
    delegated. `needs-info` posts what is established and specific questions for the
    reporter. `wontfix` closes with the reason: already implemented points at the
    code; a rejected enhancement also records the reason in `.out-of-scope/<slug>.md`.
+
+### Duplicates
+
+Invoked as `/ship triage duplicates`, or run before step 1 when the queue is large.
+It reads the whole open backlog, not only the attention list.
+
+1. **Cluster by meaning.** Group open issues that describe the same problem or the
+   same requested behavior, matched by domain concept, symptom and affected
+   surface rather than wording or title. Similar is not duplicate: two issues that
+   need different fixes, hit different surfaces or ask for different behavior stay
+   separate and are cross-linked as related at most. Each cluster records the
+   evidence for the match (shared repro, same error, same code path when verified).
+2. **Pick the canonical issue.** Keep the one with the most actionable detail
+   (repro, expected/actual, acceptance); on a tie, the oldest. An issue already
+   carrying a linked PR, an assignee or `ready-for-agent` wins over a bare report.
+3. **Propose in one form.** Send every cluster in a single bulk form: canonical
+   issue, duplicates, the match evidence and the details each duplicate adds. The
+   recommended answer is merge; the alternatives are keep separate or pick another
+   canonical. Closing issues is an external write and needs this approval.
+4. **Apply approved clusters.** On the canonical issue, post one comment collecting
+   each duplicate's unique details (repro variants, environments, affected users)
+   with links, and merge useful labels. Close each duplicate with the tracker's
+   duplicate marker or label, a link to the canonical issue and a short reason.
+   Never close the canonical issue, delete content or lock threads. Re-running the
+   pass skips issues already closed as duplicates.
+5. **Then triage the canonical issue** through the steps above with the combined
+   detail, so the brief reflects every report.
 
 ## Readiness
 

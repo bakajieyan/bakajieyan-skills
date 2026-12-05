@@ -138,6 +138,7 @@ command and enforce tool permissions.
 | `/ship resume <run-id>` | Read state and receipts, continue without discarding work |
 | `/ship wayfinder <idea>` | Chart a decision map for an effort too big for one session |
 | `/ship triage` | Turn incoming issues and external PRs into agent-ready briefs |
+| `/ship triage duplicates` | Group the open backlog by meaning, keep one issue per duplicate group and close the rest with links, after one approval form |
 | `/ship readiness [area]` | Audit how well the repository feeds agents; gaps become tickets |
 | `/ship prune` | Propose deleting stale, duplicated or default-behavior steering context |
 

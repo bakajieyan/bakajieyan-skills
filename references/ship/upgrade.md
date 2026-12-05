@@ -51,7 +51,7 @@ Report unsupported features; never claim an untested adapter is installed.
 
 An adapter registers every file in `agents/` and `skills/`, describes the two
 `ship-review` axes, and exposes every `/ship` argument (`init`, `ops`, `hotfix`,
-`resume`, `wayfinder`, `triage`, `readiness`, `prune`). Rename adapters that still
+`resume`, `wayfinder`, `triage` (with `triage duplicates`), `readiness`, `prune`). Rename adapters that still
 point at retired names: `ship-spec` -> `ship-prd`, `ship-spec-review` ->
 `ship-prd-review`, `ship-learn` -> `ship-retro`. Agent descriptions that name old
 phase numbers (execute 7, review 8, verify 9) use 8, 9 and 10. Run the hook
