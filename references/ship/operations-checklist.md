@@ -21,13 +21,21 @@ The [release lifecycle](release-lifecycle.md) defines environment promotion.
 - Build once with recorded revision, runtime, lockfile/config inputs and immutable
   artifact digest. Promote that artifact; don't rebuild a different candidate per
   environment. Do not cache secrets or leak them via source maps/client bundles.
-- Preview must isolate database/storage/queues/provider endpoints, use synthetic or
-  sanitized data and short-lived scoped nonproduction credentials. Verify health,
-  important user journeys, errors, authz/tenant denial, API compatibility and UI/a11y.
-  Clean up owned preview resources under the organization's retention policy.
-- Staging validates the candidate plus realistic integrations, migrations/backfill,
-  permission model and environment config. Freeze candidate identity; extra commits
-  need renewed tests/approval.
+- Every branch gets a preview deployment, and it is the QA/UAT environment (there
+  is no shared staging). Preview must isolate database/storage/queues/provider
+  endpoints, use synthetic or sanitized data and short-lived scoped nonproduction
+  credentials. Verify health, important user journeys, errors, authz/tenant denial,
+  API compatibility, UI/a11y, migrations/backfill against production-shaped data,
+  permission model and environment config. A new push is a new candidate: rerun
+  the preview checks before approval. Clean up owned preview resources when the
+  branch closes, under the organization's retention policy.
+- Trunk health: CI runs on every PR and every push to `main`, fast enough to keep
+  branches under a day. A red `main` stops the line until it is fixed forward or
+  the offending commit is reverted. Every flag has an owner, a removal unit and a
+  removal date; flags past their date are reported, and released flags are deleted.
+- Anything a preview cannot prove (shared production data, real traffic and
+  third-party production integrations) is covered in rollout: flags, canary or
+  progressive exposure, with health signals and a rollback trigger.
 - [CI runner](ci.md) executes declared commands, validates full schemas/revision-bound
   evidence and policy controls. Missing tools/config are failures; applicability
   exclusions require reason/approval, not automatic success.

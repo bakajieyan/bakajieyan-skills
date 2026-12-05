@@ -32,7 +32,7 @@ queue/data reconciliation, backport and postmortem ownership.
 3. `rto_rpo`: named | n/a | missing
 4. Incident ticket → SEV recorded; corrective actions not silent
 5. Wide-event gaps on new I/O → FYI pointing at `ship-review` / observability (do not duplicate CRITICAL blinds)
-6. Release: immutable artifact identity, staging evidence, smoke/health signals, observation owner, rollback or roll-forward trigger. A release tag alone is not deployment evidence.
+6. Release: immutable artifact identity, branch preview evidence, smoke/health signals, observation owner, rollback or roll-forward trigger. A release tag alone is not deployment evidence.
 
 ## MUST emit
 

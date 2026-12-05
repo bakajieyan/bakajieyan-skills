@@ -157,7 +157,7 @@ boundaries without logging secrets or PII.
 ## Configuration and compatibility
 
 - Document required environment names and safe defaults; missing required values fail
-  fast. Distinguish development/preview/staging/production configuration. Verify URLs,
+  fast. Distinguish development/preview/production configuration. Verify URLs,
   OAuth callbacks, CORS, cookie domains/flags, database/queue destinations, timezone/
   locale and compatibility with already running versions.
 - Flags have default, owner, rollout/kill-switch plan and expiry/removal work. Test
