@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { writeActive } from "../hooks/lib/ship-run.mjs";
 import { stateErrors } from "../hooks/lib/validate-state.mjs";
+import { getPath, parseAssignments, readJson, sameJson, setPath, writeJsonAtomic } from "./lib/json-edit.mjs";
 
 const USAGE = [
   "usage: state.mjs activate <run-id>",
@@ -13,55 +13,11 @@ const USAGE = [
   "       state.mjs unit-done <state.json> <unit-id>",
   "       state.mjs summary <state.json>",
 ].join("\n");
-const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
-
 const [command, ...args] = process.argv.slice(2);
 
 function fail(message) {
   console.error(message);
   process.exit(1);
-}
-
-function readJson(path) {
-  return JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
-}
-
-function save(path, state) {
-  const errors = stateErrors(state);
-  if (errors.length) fail(`refusing to write invalid state:\n${errors.join("\n")}`);
-  const temp = `${path}.tmp`;
-  writeFileSync(temp, `${JSON.stringify(state, null, 2)}\n`, "utf8");
-  renameSync(temp, path);
-}
-
-function keys(path) {
-  const parts = path.split(".");
-  if (!path || parts.some((part) => !part || UNSAFE_KEYS.has(part))) throw new Error(`invalid path: ${path}`);
-  return parts;
-}
-
-function parseValue(raw) {
-  if (raw.startsWith("@")) return readJson(resolve(raw.slice(1)));
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return raw;
-  }
-}
-
-function getPath(state, path) {
-  return keys(path).reduce((node, key) => (node == null ? undefined : node[key]), state);
-}
-
-function setPath(state, path, value) {
-  const parts = keys(path);
-  let node = state;
-  for (const key of parts.slice(0, -1)) {
-    if (node[key] === undefined) node[key] = {};
-    if (typeof node[key] !== "object" || node[key] === null) throw new Error(`cannot set below a scalar at ${path}`);
-    node = node[key];
-  }
-  node[parts.at(-1)] = value;
 }
 
 function edit(path, mutate) {
@@ -70,10 +26,12 @@ function edit(path, mutate) {
   mutate(next);
   const { updated_at: _a, ...left } = before;
   const { updated_at: _b, ...right } = next;
-  const changed = JSON.stringify(left) !== JSON.stringify(right);
+  const changed = !sameJson(left, right);
   if (changed) {
     next.updated_at = new Date().toISOString();
-    save(path, next);
+    const errors = stateErrors(next);
+    if (errors.length) throw new Error(`refusing to write invalid state:\n${errors.join("\n")}`);
+    writeJsonAtomic(path, next);
   }
   return { state: changed ? next : before, changed };
 }
@@ -118,11 +76,7 @@ try {
     writeActive(process.cwd(), args[0]);
     console.log(`ACTIVE -> ${args[0]}`);
   } else if (command === "set" && args.length >= 2) {
-    const assignments = args.slice(1).map((pair) => {
-      const at = pair.indexOf("=");
-      if (at < 1) throw new Error(`expected path=value, got: ${pair}`);
-      return [pair.slice(0, at), parseValue(pair.slice(at + 1))];
-    });
+    const assignments = parseAssignments(args.slice(1));
     const result = edit(resolve(args[0]), (state) => {
       for (const [path, value] of assignments) setPath(state, path, value);
     });
