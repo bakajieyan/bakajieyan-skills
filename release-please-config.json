@@ -3,6 +3,7 @@
   "release-type": "node",
   "include-v-in-tag": true,
   "bump-minor-pre-major": true,
+  "pull-request-footer": "Before merging, add a **Highlights** list under this version in `CHANGELOG.md` on this branch, plus **Behavior changes** and **Upgrading** lists when users must act. Release Please writes only the commit sections.",
   "changelog-sections": [
     { "type": "feat", "section": "Features" },
     { "type": "fix", "section": "Bug Fixes" },
