@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.2.0...bakajieyan-skills-v1.3.0) (2026-12-05)
+
+
+### Features
+
+* **json:** script edits to every run JSON file ([91c6d7f](https://github.com/bakajieyan/skills/commit/91c6d7f53763755b204d124fdce4efa1f815c277))
+* **state:** script every state.json edit ([c5412f5](https://github.com/bakajieyan/skills/commit/c5412f5052af740e6bb86338b52f2b26cf3a30db))
+
+
+### Documentation
+
+* **ship:** route run JSON edits through the scripts ([8bfb5c9](https://github.com/bakajieyan/skills/commit/8bfb5c9932cfd8c87f1d91af589cb5496f0d2a87))
+
 ## [1.2.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.1.0...bakajieyan-skills-v1.2.0) (2026-12-05)
 
 
