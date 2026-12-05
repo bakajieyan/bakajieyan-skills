@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.2.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.1.0...bakajieyan-skills-v1.2.0) (2026-12-05)
+
+
+### Features
+
+* **flow:** count landings on main per run ([1daea6c](https://github.com/bakajieyan/skills/commit/1daea6c623996aca5206aa1324e243f25a64f82d))
+* **init:** add a command permissions preset for bookkeeping scripts ([f86ab62](https://github.com/bakajieyan/skills/commit/f86ab62c4bf1877465b64521a79f7999102104d6))
+* **init:** install trunk-based branch presets ([98db6ef](https://github.com/bakajieyan/skills/commit/98db6ef5a1af921b82d5765d725d4c4ac21baf13))
+* **trail:** append batches of rows from a file ([8a864f3](https://github.com/bakajieyan/skills/commit/8a864f32f72371cb7a0d878fb0b68d04eb727fba))
+
+
+### Documentation
+
+* describe trunk-based contributing ([e77ed79](https://github.com/bakajieyan/skills/commit/e77ed79cfc2f7782aec050a87a5adc29c1cca0cb))
+* **lifecycle:** adopt trunk-based development with branch previews ([0ba6e9b](https://github.com/bakajieyan/skills/commit/0ba6e9ba9289f7dcc15e1365fad471db568267c6))
+* **ops:** replace staging with branch previews and trunk health ([b6327f2](https://github.com/bakajieyan/skills/commit/b6327f292c05172320c515fcd0db54a55b383dc4))
+* **ship:** branch every run from main ([0690003](https://github.com/bakajieyan/skills/commit/0690003cbd496115da11b2c9f39088d1d0de1b97))
+* **ship:** call the run branch the delivery branch ([fa01d6f](https://github.com/bakajieyan/skills/commit/fa01d6ff216163d4744242516379f047bfccb787))
+* **ship:** classify risk without asking the human ([1b6032c](https://github.com/bakajieyan/skills/commit/1b6032cd70fe25f3519157da7d1715ba3509bc81))
+* **ship:** land multi-unit runs as stacked unit PRs ([bd494fc](https://github.com/bakajieyan/skills/commit/bd494fc4292b6afe56144bef4c899417cbcc132e))
+* **ship:** run bundle scripts as single literal commands ([4cc6d81](https://github.com/bakajieyan/skills/commit/4cc6d81c55bbd61ca343f7b50aa21853ff7d1699))
+
 ## [1.1.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.0.0...bakajieyan-skills-v1.1.0) (2026-12-05)
 
 
