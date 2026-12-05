@@ -7,7 +7,7 @@
   "risk": 2,
   "verification_level": "advanced",
   "change_flags": ["code"],
-  "base_ref": "dev",
+  "base_ref": "main",
   "execute_pool": "sequential",
   "status": "in-progress",
   "phases": {

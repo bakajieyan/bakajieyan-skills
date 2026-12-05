@@ -21,9 +21,9 @@ Two or more issues with unsettled grouping require a batch/separate decision.
 
 Before branching inspect revision, status, remote and existing branch. Preserve
 unrelated dirty work; conflicting checkout changes pause, never reset/stash
-silently. Use the documented integration base (`dev` default only when it exists);
-hotfix uses the documented production base (`main` default). Reuse an existing
-work branch only when its base and scope match this run.
+silently. Branch from the documented base: `main` by default, hotfixes included;
+a repository whose policy names another integration branch keeps it. Reuse an
+existing work branch only when its base and scope match this run.
 
 Fetch/update safely when authorized; never blindly pull/rebase a dirty or shared
 branch. Create `<prefix>/<ticket_id>-<slug>` per repo policy: feature/story,
