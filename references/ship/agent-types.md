@@ -22,7 +22,7 @@ The host selects installed agents/models; this bundle never pins unavailable IDs
 | Optional supporting work | [prototype](../../agents/ship-prototype.md), [docs](../../agents/ship-docs.md), [PR](../../agents/ship-pr.md) | Bounded artifacts and explicit permissions |
 | Retrospective and durable knowledge | [retro](../../agents/ship-retro.md), [edges](../../agents/ship-edge-cases.md), [teach](../../agents/ship-teach.md) | Environment proposals for the parent's form, proven error patterns, stable IDs, no transcript dumps; retro `mode: prune` proposes steering deletions |
 | Agent readiness | [ship-readiness](../../agents/ship-readiness.md) | Read-only audit of how well the repository feeds agents; parent writes `readiness.json` and asks |
-| Parallel execute support | Parent (or a host worker) as merger and explorer | Merger fast-forwards verified unit branches onto the integration branch and stops on conflict; explorer writes shared notes outside the repository |
+| Parallel execute support | Parent (or a host worker) as merger and explorer | Merger fast-forwards verified unit branches onto the run's delivery branch and stops on conflict; explorer writes shared notes outside the repository |
 
 Optional host design/investigation/security specialists must have explicit input
 paths, permitted actions, output/evidence shape, escalation conditions and stop.

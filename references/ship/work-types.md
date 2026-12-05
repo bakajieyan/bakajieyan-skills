@@ -101,7 +101,7 @@ shared symbol, that breaks every call site at once) cannot land as one green
 vertical slice. Slice it expand, migrate, contract: add the new form beside the old,
 migrate callers in batches sized by blast radius (per package or directory), each a
 unit depending on the expand, then delete the old form in a unit depending on every
-batch. When batches cannot stay green alone, they share the integration branch and
+batch. When batches cannot stay green alone, they share the run's delivery branch and
 all block a final integrate-and-verify unit; green is promised only there.
 
 ## Prototype (decision spike)
