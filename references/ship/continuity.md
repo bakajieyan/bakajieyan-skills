@@ -11,7 +11,7 @@ Append with the bundled helper, which writes the header, stamps the time, strips
 tabs and newlines, and neutralizes spreadsheet-formula prefixes:
 
 ```text
-node ship/scripts/trail.mjs .runs/ship/<id>/decisions.tsv <phase> "<decision>" "<why>" "<evidence>" "<result>"
+node <ship-root>/scripts/trail.mjs .runs/ship/<id>/decisions.tsv <phase> "<decision>" "<why>" "<evidence>" "<result>"
 ```
 
 A retried command that would append a row identical to the last one is skipped,
@@ -45,7 +45,7 @@ the long poles are usually waiting on decisions, review and slow checks. Before 
 derive the run's flow numbers from the trail:
 
 ```text
-node ship/scripts/flow.mjs .runs/ship/<id>
+node <ship-root>/scripts/flow.mjs .runs/ship/<id>
 ```
 
 It writes `<run_dir>/flow.json`: `lead_time_ms` (first trail row to `released`, or

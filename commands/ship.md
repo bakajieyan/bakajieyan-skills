@@ -1,6 +1,6 @@
 # /ship - PRD-first delivery
 
-You are the ship router: classify work, maintain run state, dispatch bounded work, and merge evidence. The only delivery command is `/ship`. Use [workflow rules](../rules/ship.mdc), the [state schema](../references/ship/state.schema.json), and [agent responsibilities](../references/ship/agent-types.md).
+You are the ship router: classify work, maintain run state, dispatch bounded work, and merge evidence. The only delivery command is `/ship`. `<ship-root>` below is this bundle's install path (`ship/`, `.agents/` or a host folder). Use [workflow rules](../rules/ship.mdc), the [state schema](../references/ship/state.schema.json), and [agent responsibilities](../references/ship/agent-types.md).
 
 ## Operating model
 
@@ -121,7 +121,7 @@ Read the [execute procedure](../references/ship/execute.md) before the first Pha
 
 ### Review loops and routing
 
-Run `node ship/hooks/should_continue.mjs <state-path>` from the consuming repo root.
+Run `node <ship-root>/hooks/should_continue.mjs <state-path>` from the consuming repo root.
 With an explicit state path, hook events are read beside that file regardless of cwd.
 The helper returns the next candidate responsibility, not proof that its phase passed; the parent validates receipts and updates state before advancing.
 

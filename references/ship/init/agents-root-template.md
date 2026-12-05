@@ -1,6 +1,6 @@
 # Template — repo root `AGENTS.md`
 
-Copy this to the **repo root** as `AGENTS.md` when installing the workflow, then fill the `_TODO_` rows. It is repo-specific and self-maintaining; transferable patterns stay with the host's engineering guidance.
+Copy this to the **repo root** as `AGENTS.md` when installing the workflow, replace every `<ship-root>` with the bundle's actual install path (for example `ship` or `.agents`), then fill the `_TODO_` rows. It is repo-specific and self-maintaining; transferable patterns stay with the host's engineering guidance.
 
 Everything below the line is the template.
 
@@ -8,13 +8,13 @@ Everything below the line is the template.
 
 # AGENTS — agent entry point
 
-> **Read this first.** Repo facts, commands, and routing live here. The ship workflow and run references live in `ship/`; other procedures and always-on patterns are provided by the host.
+> **Read this first.** Repo facts, commands, and routing live here. The ship workflow and run references live in `<ship-root>/`; other procedures and always-on patterns are provided by the host.
 
 ## Bootstrap (every session)
 
 ```
 1. Read this file — repo map + commands + learned facts
-2. Read `ship/README.md` and `ship/commands/ship.md` — workflow and routing
+2. Read `<ship-root>/README.md` and `<ship-root>/commands/ship.md` — workflow and routing
 3. Before a host-provided skill → read its full procedure (never from memory)
 4. Active ship run? -> read state.json -> prd_path and relevant unit evidence
 5. Missing repo fact? → discover (glob/grep/run), then append to Learned facts
@@ -42,7 +42,7 @@ Everything below the line is the template.
 | Item | Location | Notes |
 | ---- | -------- | ----- |
 | Agent entry | `AGENTS.md` | This file |
-| Pack entry | `ship/README.md` | Workflow, indexes, routing |
+| Pack entry | `<ship-root>/README.md` | Workflow, indexes, routing |
 | Product requirements | `state.prd_path` | Run-local PRD, measurable acceptance and recovery |
 | Lint presets | Host tooling | Select tools already supported by the repo |
 | Lint commands | `docs/agents/lint.md` | Filled by `/ship init` from installed repository tooling |
@@ -54,8 +54,8 @@ Everything below the line is the template.
 | Run state | `.runs/ship/<id>/` | `state.json`, `prd.md`, reviews, validation and release evidence |
 | Integration branch | _TODO_ | default pack: `dev` |
 | Staging / production | _TODO_ | pack: `staging` → `main` + Release Please |
-| Release lifecycle | `ship/references/ship/release-lifecycle.md` | rebase · promote · Release Please |
-| Governance | `ship/references/ship/init/ci/` | policy, schema, and CI evidence scripts |
+| Release lifecycle | `<ship-root>/references/ship/release-lifecycle.md` | rebase · promote · Release Please |
+| Governance | `<ship-root>/references/ship/init/ci/` | policy, schema, and CI evidence scripts |
 
 ## Commands
 

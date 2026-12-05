@@ -14,6 +14,10 @@ Require the [ship workflow](../../commands/ship.md) to be installed. Presets:
 Inventory each floor/rail as present, missing or conflicting. Preserve existing
 files and valuable project knowledge; propose scoped diffs rather than overwrite.
 No git -> propose `git init`. A product ticket is not an implicit init request.
+Presets assume the bundle at `ship/`; when it is installed elsewhere (`.agents/`
+or a host folder), rewrite preset paths to the actual root. A bundle that is its
+own git clone inside the repository needs a disposition in the form: ignore it,
+register it as a submodule, or vendor it.
 Use the [upgrade inventory/disposition procedure](../../references/ship/upgrade.md)
 and preserve untracked configuration in a recoverable form. Every existing rule/
 workflow needs a disposition, not just files chosen for copying.
