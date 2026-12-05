@@ -378,5 +378,5 @@ the version printed in the banner and the footer of this README.
 <p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
 <div align="center">
-<sub><code>\\BAKAJIEYAN ((SKILLS)) // v0.0.0 // BUILT BY <a href="https://github.com/bakajieyan">@BAKAJIEYAN</a></code></sub> <!-- x-release-please-version -->
+<sub><code>\\BAKAJIEYAN ((SKILLS)) // v1.1.0 // BUILT BY <a href="https://github.com/bakajieyan">@BAKAJIEYAN</a></code></sub> <!-- x-release-please-version -->
 </div>

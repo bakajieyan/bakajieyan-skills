@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.1.0](https://github.com/bakajieyan/skills/compare/bakajieyan-skills-v1.0.0...bakajieyan-skills-v1.1.0) (2026-12-05)
+
+
+### Features
+
+* **onboarding:** add first-session skill ([541f138](https://github.com/bakajieyan/skills/commit/541f138e63f0d3b1c6d6202ec95d8a4176a863db))
+* **product-loops:** add retention loop skill ([1afb1a0](https://github.com/bakajieyan/skills/commit/1afb1a0a272f6a37e6d2e49fbfc4031138705227))
+* **product-offer:** add paywall offer skill ([5e8320c](https://github.com/bakajieyan/skills/commit/5e8320cdae77833332550cd81e38979a3261975b))
+* **product-shape:** add screen shape skill ([3c35294](https://github.com/bakajieyan/skills/commit/3c3529453487578b61d564393f16010c865514da))
+* **state:** add idempotent run state helper ([cf6aea0](https://github.com/bakajieyan/skills/commit/cf6aea050386fe6ee027708cd5aac781f8834120))
+
+
+### Bug Fixes
+
+* **init:** complete init runs without delivery governance ([c2fa300](https://github.com/bakajieyan/skills/commit/c2fa300f3ca395780553844cb495074c068b96ee))
+* **trail:** skip identical rows from retried commands ([286426c](https://github.com/bakajieyan/skills/commit/286426c1eb820d994675dfd3adf6ca2a56a86a50))
+
+
+### Performance Improvements
+
+* **ship:** restore validators only when missing ([6e78fe7](https://github.com/bakajieyan/skills/commit/6e78fe726d500cabba29f8b3083e84ecafb9aa4a))
+
 ## 1.0.0 (2026-12-01)
 
 
