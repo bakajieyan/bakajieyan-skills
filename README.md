@@ -369,11 +369,16 @@ the version printed in the banner and the footer of this README.
 
 ## `12 // CONTRIBUTING`
 
-1. Create a branch: `git checkout -b feat/<short-name>`.
+This repository is trunk-based: `main` is the only long-lived branch and stays
+releasable.
+
+1. Branch from `main` (`git checkout -b feat/<short-name>`) and land it within
+   about a day; split anything bigger.
 2. Keep commits small and use [Conventional Commits](https://www.conventionalcommits.org)
    so Release Please can version them.
 3. Run `npm test` and `npm run check` before opening a pull request.
-4. Open a pull request against `main`.
+4. Open a pull request against `main` and squash merge it with a Conventional
+   Commit title. If `main` breaks, fix it forward at once or revert.
 
 <p align="right"><a href="#readme-top"><code>↖ BACK TO TOP</code></a></p>
 
