@@ -3,6 +3,9 @@
 Every step here needs the matching explicit authorization recorded by the parent:
 push/PR approval for the first section, a babysit request for the second, and merge
 approval for the third. Babysitting or green CI never implies merge approval.
+Under [trunk-based development](release-lifecycle.md#trunk-based-development-default)
+one approval may cover pushing, opening and landing every verified unit PR of a
+run; the parent records its scope (run, units, target) and it covers nothing else.
 
 ## Pull request shape
 
@@ -29,8 +32,9 @@ approval for the third. Babysitting or green CI never implies merge approval.
     **Blast Radius** in one word, then the proven safety fact and what could break
     for consumers, layout or other surfaces.
 - Long logs live in a file or PR comment linked from the body.
-- Open ready for review, not draft. Stack follow-ups by base branch rather than
-  growing one branch; see the repository's stacking policy.
+- Open ready for review, not draft. One unit per PR: an independent unit targets
+  `main`; a unit with `depends_on` stacks on its dependency's branch. Never grow
+  one branch across units; see the repository's stacking policy.
 
 ## Babysit
 
@@ -64,12 +68,16 @@ With explicit merge approval only.
    needs its own green CI.
 4. **Merge bottom-up, one PR at a time.** Read the PR back after merging to confirm it
    reads merged into trunk, because a merge queue or auto-merge request can report
-   success without merging. After a merge, retarget the next PR to trunk, move its
+   success without merging, then append a `landed` trail row with the merge SHA.
+   After a merge, retarget the next PR to trunk, move its
    patch onto the result and push with `--force-with-lease` pinned to the last pushed
    SHA; rule 3 decides whether its verdict survives.
 5. **Leave the stack alone while it lands.** Step 4 is the only branch change. If a
    merge stalls, find out why before changing anything.
 6. **Stop at the first gap.** Extending the run needs new verdicts.
+7. **Land as soon as verified.** A unit PR with its verdict lands now; it does not
+   wait for the rest of the run. Unfinished user-facing behaviour stays behind its
+   flag until the run's final unit turns it on.
 
 Report the verified run, each verdict and who produced it, what landed and how it was
 confirmed, and what the next gap needs.

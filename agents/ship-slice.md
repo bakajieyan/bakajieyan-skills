@@ -32,6 +32,12 @@ verifiable state and the order lets each unit's check prove the sequence to a
 reviewer. Code-coupled work stays one owner per unit. Titles and descriptions use
 the glossary's terms; no file paths that will go stale.
 
+Under [trunk-based development](../references/ship/release-lifecycle.md#trunk-based-development-default)
+every unit is trunk-sized: one PR that lands alone on `main` within about a day,
+green and releasable with the rest of the run unmerged. Name the flag that keeps
+unfinished user-facing behaviour dark, the unit that turns it on, and the unit
+that deletes it. A unit too big to land in a day is split.
+
 Thin/ops/hotfix uses one unit with no dependencies. Live schema changes separate
 expand, migrate/backfill/validate, and destructive contraction into safely
 deployable units; a wide refactor follows the

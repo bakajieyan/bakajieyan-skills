@@ -64,8 +64,9 @@ Missing applicable safety detail is a plan/PRD gap, not an optional omission.
    prevented the mistake, or `none` with the reason (intent was ambiguous, a
    one-off slip).
 8. In a parallel worktree pool: before starting, confirm the checkout is based on
-   the integration branch and stop for the parent if it is not; before reporting
-   done, merge the integration branch tip into the unit branch so the parent's merge
+   the base the brief names (the delivery branch, or under trunk-based policy
+   `main` or the dependency's branch) and stop for the parent if it is not; before reporting
+   done, merge the delivery branch tip into the unit branch so the parent's merge
    is a fast-forward, and report any conflict instead of resolving another unit's
    intent. Read shared exploration notes by path rather than re-exploring.
 9. A step only a human can perform (credentials, a dashboard, a cutover) is
